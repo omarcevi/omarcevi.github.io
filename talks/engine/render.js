@@ -3,6 +3,7 @@
 import { el, qrSvg, rewriteAssets } from './util.js';
 import { renderDiagram } from './diagram.js';
 import { DemoPlayer } from './demo.js';
+import { PipelineView } from './pipeline.js';
 import { renderMap, renderSteps } from './archmap.js';
 
 export const STEP_COLORS = { 0: 'none', 1: 'blue', 2: 'red', 3: 'yellow', 4: 'green', 5: 'blue' };
@@ -17,7 +18,7 @@ export class SlideView {
   // ctx: { live: () => LiveSession|null, liveUrl: () => string, publicUrl, onDemoStep }
   constructor(host, deck, ctx) {
     this.host = host; this.deck = deck; this.ctx = ctx;
-    this.cur = null; this.node = null; this.cleanup = []; this.poll = null; this.demo = null;
+    this.cur = null; this.node = null; this.cleanup = []; this.poll = null; this.demo = null; this.pipe = null;
   }
 
   show(pos) {
@@ -28,10 +29,11 @@ export class SlideView {
     applySteps(this.node, pos.step);
     if (this.demo) this.demo.go(pos.step, changed ? null : prev.step, { enter: changed && !!prev && prev.slide < pos.slide });
     if (this.poll) this.poll.setStep(pos.step);
+    if (this.pipe) this.pipe.go(pos.step);
   }
 
   mount(i, prev) {
-    this.cleanup.forEach((f) => f()); this.cleanup = []; this.poll = null; this.demo = null;
+    this.cleanup.forEach((f) => f()); this.cleanup = []; this.poll = null; this.demo = null; this.pipe = null;
     const s = this.deck.slides[i];
     const node = el('section', { class: `slide type-${s.type} accent-${s.accent || 'none'}`, 'data-id': s.id, 'data-index': i });
     node.innerHTML = rewriteAssets(s.html || '');
@@ -76,6 +78,8 @@ export class SlideView {
     }
     if (s.type === 'results') this.mountResults(node, s);
     if (s.type === 'demo') this.demo = new DemoPlayer(node.querySelector('.demo-root') || node, this.deck.data.demos[s.demo]);
+    const pslot = node.querySelector('[data-pipeline]');
+    if (pslot) this.pipe = new PipelineView(pslot, this.deck.data.pipelines?.[pslot.dataset.pipeline]);
     if (this.poll) this.cleanup.push(() => this.poll.destroy());
   }
 
@@ -83,14 +87,29 @@ export class SlideView {
     const [aId, bId] = s.compare;
     const a = this.deck.pollDef(aId), b = this.deck.pollDef(bId);
     const cols = node.querySelector('.results-root') || node;
-    const left = new Bars(a.labels, { scale: true, title: 'Before', short: true });
-    const right = new Bars(b.labels, { scale: true, title: 'After', short: true });
-    const delta = el('div', { class: 'delta' }, [el('p', { class: 'label' }, 'Change'), el('p', { class: 'stat delta-val' }, '–')]);
+    const scale = a.scale !== false && !!a.scale;
+    const left = new Bars(a.labels, { scale, title: 'Before', short: scale });
+    const right = new Bars(b.labels, { scale, title: 'After', short: scale });
+    const delta = el('div', { class: 'delta' }, [el('p', { class: 'label' }, scale ? 'Change' : 'Biggest gain'), el('p', { class: 'stat delta-val' }, '–'),
+      scale ? null : el('p', { class: 'title delta-opt' }, '')]);
     const offline = el('p', { class: 'live-unavailable', hidden: true }, 'Live results unavailable');
     if (this.ctx.staticVotes) offline.textContent = '';
-    cols.append(el('div', { class: 'results-grid' }, [left.node, delta, right.node]), offline);
+    cols.append(el('div', { class: `results-grid${scale ? '' : ' shift'}` }, [left.node, delta, right.node]), offline);
     left.reveal(true); right.reveal(true);
+    const pct = (c) => { const t = c.reduce((x, y) => x + y, 0); return c.map((v) => (t ? (v / t) * 100 : 0)); };
     const upd = () => {
+      if (!scale) {
+        const pa = pct(left.counts), pb = pct(right.counts);
+        const tot = right.counts.reduce((x, y) => x + y, 0) && left.counts.reduce((x, y) => x + y, 0);
+        let best = -1, gain = 0;
+        pb.forEach((v, i) => { if (v - pa[i] > gain) { gain = v - pa[i]; best = i; } });
+        const v = delta.querySelector('.delta-val');
+        v.textContent = tot && best >= 0 ? `+${Math.round(gain)} pts` : '–';
+        v.classList.toggle('up', !!tot && best >= 0);
+        delta.querySelector('.delta-opt').textContent = tot && best >= 0 ? b.labels[best] : '';
+        right.rows.forEach((r, i) => r.row.classList.toggle('gain', !!tot && i === best));
+        return;
+      }
       const d = left.avg != null && right.avg != null ? right.avg - left.avg : null;
       const v = delta.querySelector('.delta-val');
       v.textContent = d == null ? '–' : `${d >= 0 ? '+' : '−'}${Math.abs(d).toFixed(1)}`;

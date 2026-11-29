@@ -25,7 +25,7 @@ export async function startRemote({ talkId }) {
   $.title = el('span', { class: 'rm-title' }, '');
   $.step = el('span', { class: 'rm-step' }, '');
   $.next = el('p', { class: 'rm-next' }, '');
-  $.timer = el('button', { class: 'rm-timer', type: 'button', title: 'Tap to start / reset' }, '0:00 / 38:00');
+  $.timer = el('button', { class: 'rm-timer', type: 'button', title: 'Tap to start / reset' }, `0:00 / ${Math.round(talkMs / 60000)}:00`);
   $.notes = el('div', { class: 'rm-notes-body' });
   $.offline = el('p', { class: 'rm-warn', hidden: true }, 'Projector offline');
   $.conn = el('p', { class: 'rm-warn', hidden: true }, 'Remote offline');
