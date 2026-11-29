@@ -5,23 +5,28 @@ import { REACTIONS, REACTION_COOLDOWN_MS } from './config.js';
 import { el } from './util.js';
 import { loadFirebase, paths } from './fb.js';
 
-const TR = (navigator.language || '').toLowerCase().startsWith('tr');
-const T = TR ? {
+let TR = (navigator.language || '').toLowerCase().startsWith('tr');
+const T_TR = {
   soon: 'Konuşma birazdan başlıyor', scan: 'Ekrandaki QR kodu okutun.', scanSub: 'Katılmak için kamerayı ekrandaki koda tutun.',
   voted: '✓ Oyun alındı — sonuçlar ekranda!', change: 'Oyunu değiştirebilirsin.', closed: 'Oylama kapandı', paused: 'Canlı etkileşim şu an kapalı',
   reconnecting: 'yeniden bağlanıyor…', thanks: 'Teşekkürler!', thanksSub: 'Katıldığın için teşekkürler.', deck: 'Sunumu aç', linkedin: 'LinkedIn’de bağlan',
   react: 'Tepki gönder', poll: 'Anket', waitPoll: 'Anket yükleniyor…', loading: 'Bağlanıyor…', reactionsOff: 'Tepkiler şu an kapalı', pollsOff: 'Oylama şu an kapalı',
   qrSlide: 'Hoş geldin! Bir 👏 gönder.', results: 'Sonuçlar ekranda', deckSoon: 'Slaytlar konuşmadan sonra paylaşılacak.',
-} : {
+};
+const T_EN = {
   soon: 'The talk will start soon', scan: 'Scan the QR code on the screen.', scanSub: 'Point your camera at the code on the big screen to join.',
   voted: '✓ Vote received — results are on the screen!', change: 'You can change your vote.', closed: 'Voting closed', paused: 'Live interaction is paused',
   reconnecting: 'reconnecting…', thanks: 'Thank you!', thanksSub: 'Thanks for playing along.', deck: 'Open the slides', linkedin: 'Connect on LinkedIn',
   react: 'Send a reaction', poll: 'Poll', waitPoll: 'Loading poll…', loading: 'Connecting…', reactionsOff: 'Reactions are paused', pollsOff: 'Voting is paused',
   qrSlide: 'Welcome! Send a 👏 to test it.', results: 'Results are on the screen', deckSoon: 'Slides will be shared after the talk.',
 };
+let T = TR ? T_TR : T_EN;
 document.documentElement.lang = TR ? 'tr' : 'en';
 
-export async function startPhone({ talkId, talkTitle, footer, publicUrl, linkedin, eyebrow = 'AI ENGINEERING · 5 STEPS', stepCount = 5 }) {
+// lang: 'en' | 'tr' forces the phone language (default: the phone's own). socials: [{ label, href, icon, mask? }] replace the
+// default thank-you buttons; showDeck: false drops the "Open the slides" button.
+export async function startPhone({ talkId, talkTitle, footer, publicUrl, linkedin, eyebrow = 'AI ENGINEERING · 5 STEPS', stepCount = 5, lang = null, socials = null, showDeck = true }) {
+  if (lang) { TR = lang === 'tr'; T = TR ? T_TR : T_EN; document.documentElement.lang = lang; }
   const app = document.getElementById('app');
   const pill = el('div', { class: 'pill', hidden: true }, T.reconnecting);
   const main = el('main', { class: 'ph-main' });
@@ -157,8 +162,11 @@ export async function startPhone({ talkId, talkTitle, footer, publicUrl, linkedi
       el('p', { class: 'ph-eyebrow' }, talkTitle),
       el('h1', { class: 'ph-title big' }, T.thanks),
       el('p', { class: 'ph-muted' }, T.thanksSub),
-      el('a', { class: 'ph-btn', href: publicUrl }, T.deck),
-      el('a', { class: 'ph-btn ghost', href: `https://${linkedin}`, rel: 'noopener' }, T.linkedin),
+      showDeck ? el('a', { class: 'ph-btn', href: publicUrl }, T.deck) : null,
+      ...(socials ? [el('div', { class: 'ph-socials' }, socials.map((x) => el('a', { class: 'ph-btn ghost ph-social', href: x.href, rel: 'noopener', target: '_blank' }, [
+        x.mask ? el('span', { class: 'ph-sic mask', style: `--i:url(${x.icon})`, 'aria-hidden': 'true' }) : el('img', { class: 'ph-sic', src: x.icon, alt: '' }),
+        el('span', {}, x.label)])))]
+        : [el('a', { class: 'ph-btn ghost', href: `https://${linkedin}`, rel: 'noopener' }, T.linkedin)]),
     ]);
   }
 

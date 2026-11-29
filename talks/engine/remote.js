@@ -32,6 +32,7 @@ export async function startRemote({ talkId }) {
   $.stats = el('p', { class: 'rm-stats' }, '');
   $.stop = el('button', { class: 'rm-stop', type: 'button' }, 'Stop live');
   $.newRun = el('button', { class: 'rm-small', type: 'button' }, 'New run…');
+  $.rec = el('button', { class: 'rm-rec', type: 'button', 'aria-pressed': 'false' }, [el('span', { class: 'rm-rec-dot' }), el('span', { class: 'rm-rec-l' }, 'Record')]);
   $.prev = el('button', { class: 'rm-nav prev', type: 'button', 'aria-label': 'Previous' }, 'Prev');
   $.nextBtn = el('button', { class: 'rm-nav next', type: 'button', 'aria-label': 'Next' }, 'Next');
   $.head = el('div', { class: 'rm-head' }, [
@@ -45,7 +46,7 @@ export async function startRemote({ talkId }) {
     el('div', { class: 'rm-switches' }, [sw('liveEnabled', 'Live'), sw('reactionsEnabled', 'Reactions'), sw('pollsEnabled', 'Polls'), sw('cornerQr', 'Corner'), sw('blank', 'Blank')]),
     $.stats,
   ]);
-  document.body.append(el('div', { class: 'rm' }, [$.head, top, el('div', { class: 'rm-stopbar' }, [$.stop, $.newRun]), el('div', { class: 'rm-navs' }, [$.prev, $.nextBtn])]));
+  document.body.append(el('div', { class: 'rm' }, [$.head, top, el('div', { class: 'rm-stopbar' }, [$.rec, $.stop, $.newRun]), el('div', { class: 'rm-navs' }, [$.prev, $.nextBtn])]));
 
   // ---------- state ----------
   let pos = null; let votes = null; let unsubVotes = null; let unsubBeat = null; let beat = null; let beatSeen = 0;
@@ -64,6 +65,22 @@ export async function startRemote({ talkId }) {
   for (const key of ['liveEnabled', 'reactionsEnabled', 'pollsEnabled']) {
     $[`sw_${key}`].addEventListener('click', () => live.setSwitch(key, !(live.run?.[key])));
   }
+  // recording: logs every slide change and control with server time, to line up a video afterwards
+  $.rec.addEventListener('click', () => {
+    if (live.recording) { if (confirm('Stop recording the slide timeline?')) live.setRecording(false, pos); return; }
+    navigator.vibrate?.([30, 60, 30]);
+    live.setRecording(true, pos);
+    startTimer();
+  });
+  function paintRec() {
+    const r = live.recording;
+    $.rec.classList.toggle('on', !!r); $.rec.setAttribute('aria-pressed', String(!!r));
+    const since = r?.at?.toMillis?.() || (r ? recLocal || (recLocal = Date.now()) : 0);
+    if (!r) recLocal = 0;
+    $.rec.lastChild.textContent = r ? `REC ${fmtTime(Date.now() - since)}` : 'Record';
+  }
+  let recLocal = 0;
+  setInterval(paintRec, 500);
   $.sw_cornerQr.addEventListener('click', () => live.setControl('cornerQr', live.control?.cornerQr === false));
   $.sw_blank.addEventListener('click', () => live.setControl('blank', !live.control?.blank));
 
@@ -109,7 +126,7 @@ export async function startRemote({ talkId }) {
 
   live.addEventListener('control', ({ detail }) => {
     if (!pos || detail.foreign || detail.first) { pos = detail.pos; paint(); }
-    paintSwitches();
+    paintSwitches(); paintRec();
   });
   live.addEventListener('run', paintSwitches);
   live.addEventListener('status', () => { $.conn.hidden = live.online; });

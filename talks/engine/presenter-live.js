@@ -21,6 +21,31 @@ export class LiveSession extends EventTarget {
     };
   }
   emit(type, detail) { this.dispatchEvent(new CustomEvent(type, { detail })); }
+  // ---------------- recording ----------------
+  // While control.rec is set, every position change and control action is logged to runs/{r}/events with a
+  // server timestamp, the same clock as reactions, votes and joins, so a video can be lined up afterwards.
+  get recording() { return this.control?.rec?.id ? this.control.rec : null; }
+  logEvent(b, data) {
+    const rec = this.recording; if (!rec) return;
+    const { F, db } = this.fb;
+    b.set(F.doc(F.collection(db, paths.events(this.talkId, this.runId))), { ...data, rec: rec.id, by: this.role, at: F.serverTimestamp() });
+  }
+  async setRecording(on, pos) {
+    if (!this.runId) return;
+    const { F, db } = this.fb;
+    const b = F.writeBatch(db);
+    const p = pos || this.lastWritten || this.deck.first();
+    const where = { slide: p.slide, step: p.step, ended: !!p.ended };
+    if (on) {
+      const id = `rec-${Date.now().toString(36)}`;
+      b.set(this.ref(paths.control(this.talkId, this.runId)), { rec: { id, at: F.serverTimestamp(), by: this.role } }, { merge: true });
+      b.set(F.doc(F.collection(db, paths.events(this.talkId, this.runId))), { kind: 'start', ...where, rec: id, by: this.role, at: F.serverTimestamp() });
+    } else {
+      this.logEvent(b, { kind: 'stop', ...where });
+      b.set(this.ref(paths.control(this.talkId, this.runId)), { rec: null }, { merge: true });
+    }
+    try { await b.commit(); } catch (e) { console.warn('[live] recording write failed', e.code || e); }
+  }
   ref(p) { return this.fb.F.doc(this.fb.db, p); }
 
   start({ createIfMissing = false } = {}) {
@@ -105,6 +130,7 @@ export class LiveSession extends EventTarget {
         b.set(this.ref(paths.poll(t, r, newPoll)), { question: p.question, labels: p.labels, options: p.labels.length, open: true }, { merge: true });
       }
     }
+    this.logEvent(b, { kind: 'pos', slide: pos.slide, step: pos.step, ended: !!pos.ended });
     this.lastWritten = pos;
     try { await b.commit(); } catch (e) { console.warn('[live] nav write failed', e.code || e); }
   }
@@ -113,7 +139,10 @@ export class LiveSession extends EventTarget {
   async setSwitch(name, value) {
     if (!this.runId) return;
     const { F } = this.fb;
-    try { await F.updateDoc(this.ref(paths.run(this.talkId, this.runId)), { [name]: value, updatedAt: F.serverTimestamp() }); } catch (e) { console.warn(e); }
+    const b = F.writeBatch(this.fb.db);
+    b.update(this.ref(paths.run(this.talkId, this.runId)), { [name]: value, updatedAt: F.serverTimestamp() });
+    this.logEvent(b, { kind: 'switch', name, value });
+    try { await b.commit(); } catch (e) { console.warn(e); }
   }
   async stopLive() {
     if (!this.runId) return;
@@ -123,11 +152,17 @@ export class LiveSession extends EventTarget {
   }
   async setControl(field, value) {
     if (!this.runId) return;
-    try { await this.fb.F.setDoc(this.ref(paths.control(this.talkId, this.runId)), { [field]: value }, { merge: true }); } catch (e) { console.warn(e); }
+    const b = this.fb.F.writeBatch(this.fb.db);
+    b.set(this.ref(paths.control(this.talkId, this.runId)), { [field]: value }, { merge: true });
+    this.logEvent(b, { kind: 'control', name: field, value });
+    try { await b.commit(); } catch (e) { console.warn(e); }
   }
   async setPollOpen(pollId, open) {
     if (!this.runId || !pollId) return;
-    try { await this.fb.F.setDoc(this.ref(paths.poll(this.talkId, this.runId, pollId)), { open }, { merge: true }); } catch (e) { console.warn(e); }
+    const b = this.fb.F.writeBatch(this.fb.db);
+    b.set(this.ref(paths.poll(this.talkId, this.runId, pollId)), { open }, { merge: true });
+    this.logEvent(b, { kind: 'poll', name: pollId, value: open });
+    try { await b.commit(); } catch (e) { console.warn(e); }
   }
 
   // New run: fresh votes/reactions/joins, a new join code. The old run is switched off server-side.

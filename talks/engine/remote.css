@@ -36,3 +36,8 @@ body[data-accent="yellow"] { --acc: var(--yellow-600); --acc-ink: var(--navy); }
 body[data-accent="none"] .rm-nav.next { background: var(--blue-500); color: #fff; }
 .rm-nav:active { transform: scale(.98); }
 .rm-error { padding: 24px; }
+.rm-rec { min-height: 54px; border: 2px solid var(--red-500); background: transparent; border-radius: 16px; padding: 0 14px; color: #fff; font: 500 15px/1 var(--mono); display: flex; align-items: center; gap: 8px; }
+.rm-rec-dot { width: 12px; height: 12px; border-radius: 50%; background: var(--red-500); flex: none; }
+.rm-rec.on { background: var(--red-500); }
+.rm-rec.on .rm-rec-dot { background: #fff; animation: rm-blink 1s steps(2, start) infinite; }
+@keyframes rm-blink { to { visibility: hidden; } }
