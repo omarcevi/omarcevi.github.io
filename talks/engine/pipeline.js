@@ -83,7 +83,7 @@ export class PipelineView {
       box.classList.toggle('pr-ok', n.id === 'pr' && st.pr === 'ok'); box.classList.toggle('pr-bad', n.id === 'pr' && st.pr === 'bad');
       const bd = st.badges[n.id];
       this.badges[n.id].hidden = !bd;
-      if (bd) { this.badges[n.id].textContent = bd.text; this.badges[n.id].className = `pipe-badge tone-${bd.tone || 'bad'}`; }
+      if (bd) { this.badges[n.id].textContent = bd.text; this.badges[n.id].className = `pipe-badge tone-${bd.tone || 'bad'}${bd.stamp ? ' rubber' : ''}`; }
     }
     for (const e of this.EDGES) {
       const s = st.edges[e];
