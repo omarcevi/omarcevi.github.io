@@ -1299,3 +1299,37 @@ button { font: inherit; color: inherit; }
 .he-thanks .ct img, .he-thanks .ct .ic { width: 44px; height: 44px; font-size: 44px; }
 .he-thanks .he-name { font-size: 44px; line-height: 54px; margin-bottom: 0; }
 .he-thanks .he-links { margin-top: 18px; gap: 2px !important; } .he-thanks .he-links span { font-size: 30px; line-height: 42px; }
+.lp-node { padding: 0 22px; gap: 18px; } .lp-t { font-size: 40px; line-height: 48px; } .lp-node .ic { font-size: 52px; }
+.sm-node { align-items: center; text-align: center; padding: 0 12px !important; }
+/* "BLOCKED by policy": a rubber stamp over the node, not a pill on it */
+.pipe-badge.rubber { top: 50%; bottom: auto; left: 50%; transform: translate(-50%, -50%) rotate(-8deg); padding: 12px 24px; border-radius: 12px;
+  background: #fff; color: var(--red-500); border: 6px double var(--red-500); font: 700 36px/1 var(--mono); letter-spacing: .06em; text-decoration: none; z-index: 6;
+  animation: pipe-stampin .32s cubic-bezier(.2, .9, .3, 1); }
+@keyframes pipe-stampin { from { opacity: 0; transform: translate(-50%, -50%) rotate(-8deg) scale(1.6); } to { opacity: 1; transform: translate(-50%, -50%) rotate(-8deg) scale(1); } }
+@media (prefers-reduced-motion: reduce) { .pipe-badge.rubber { animation: none; } }
+/* measure: formula + one real ablation + your turn */
+.ms-formula { border-radius: var(--r-lg); background: var(--code-surface); padding: 26px 36px; display: flex; flex-direction: column; gap: 6px; }
+.ms-f { font: 500 52px/64px var(--code); color: #fff; } .ms-f span { color: var(--halftone-blue); font-size: 40px; }
+.ms-fs { font: 400 30px/40px var(--sans); color: var(--ink-muted); }
+.ms-grid { flex: 1; display: grid; grid-template-columns: 1.15fr 1fr; gap: 28px; min-height: 0; }
+.ms-ex, .ms-you { border-radius: var(--r-lg); background: var(--surface-raised); padding: 26px 30px; display: flex; flex-direction: column; gap: 16px; }
+.ms-ex[data-step], .ms-you[data-step] { transform: none; }
+.ms-ex > .label { color: var(--halftone-green); } .ms-you > .label { color: var(--halftone-yellow); }
+.ms-bar { display: grid; grid-template-columns: 1fr 120px; grid-template-rows: auto auto; gap: 6px 16px; align-items: center; }
+.ms-bl { grid-column: 1 / -1; font: 500 30px/38px var(--sans); }
+.ms-track { height: 44px; border-radius: 10px; background: rgba(255,255,255,.08); overflow: hidden; }
+.ms-track i { display: block; height: 100%; border-radius: 10px; background: var(--blue-500); }
+.ms-bar.without .ms-track i { background: var(--halftone-blue); }
+.ms-v { font: 500 34px/40px var(--mono); text-align: right; }
+.ms-delta { margin-top: auto !important; font: 400 30px/40px var(--sans); color: var(--ink-muted); }
+.ms-delta b { display: block; font: 500 44px/54px var(--code); color: var(--halftone-green); margin-bottom: 4px; }
+.ms-subs { display: flex; flex-direction: column; gap: 10px; }
+.ms-sub { display: grid; grid-template-columns: 44px 1fr auto; align-items: center; gap: 16px; border-radius: 12px; border: 3px dashed var(--c); padding: 8px 16px; font: 500 32px/40px var(--sans); }
+.ms-sub .ic { font-size: 36px; color: var(--ch); } .ms-sub b { font: 500 28px/34px var(--mono); color: var(--ch); }
+.ms-rot { margin-top: auto !important; font: 500 30px/40px var(--sans); color: var(--halftone-yellow); }
+.ms-delta b { color: var(--halftone-yellow); } .ms-ex > .label { color: var(--ink-muted); }
+.he-thanks-side { gap: 14px; }
+.he-thanks .qr-slot.he-thanks-qr { width: 360px !important; height: 360px !important; }
+.he-thanks-side .label { font-size: 26px; }
+.he-thanks-logos { flex-direction: row; gap: 28px; margin-top: 26px; }
+.he-thanks-logos .gde-badge { height: 104px; } .he-thanks-logos .he-adk-sm { height: 92px; }

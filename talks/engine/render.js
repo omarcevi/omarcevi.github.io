@@ -52,9 +52,10 @@ export class SlideView {
     }
     node.querySelectorAll('[data-qr]').forEach((slot) => {
       const which = slot.dataset.qr;
-      const draw = () => slot.replaceChildren(qrSvg(which === 'public' ? this.ctx.publicUrl : this.ctx.liveUrl()));
+      // data-qr="url" + data-qr-url: a fixed link from the deck (e.g. a repo); otherwise the public deck or the live join link
+      const draw = () => slot.replaceChildren(qrSvg(which === 'url' ? slot.dataset.qrUrl : which === 'public' ? this.ctx.publicUrl : this.ctx.liveUrl()));
       draw();
-      if (which !== 'public') { const f = () => draw(); addEventListener('live-code', f); this.cleanup.push(() => removeEventListener('live-code', f)); }
+      if (which === 'live') { const f = () => draw(); addEventListener('live-code', f); this.cleanup.push(() => removeEventListener('live-code', f)); }
     });
     // live "N joined" counter (slide with the join QR): counts up as phones scan the code
     node.querySelectorAll('[data-joined]').forEach((slot) => {
