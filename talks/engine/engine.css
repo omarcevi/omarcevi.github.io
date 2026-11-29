@@ -1333,3 +1333,8 @@ button { font: inherit; color: inherit; }
 .he-thanks-side .label { font-size: 26px; }
 .he-thanks-logos { flex-direction: row; gap: 28px; margin-top: 26px; }
 .he-thanks-logos .gde-badge { height: 104px; } .he-thanks-logos .he-adk-sm { height: 92px; }
+/* recording: sync flash + indicator */
+.rec-flash { position: absolute; inset: 0; z-index: 60; background: #fff; pointer-events: none; }
+.rec-flash.go { animation: rec-flash .9s ease-out forwards; }
+@keyframes rec-flash { 0%, 35% { opacity: 1; } 100% { opacity: 0; } }
+.rec-dot { position: absolute; top: 22px; right: 22px; z-index: 61; width: 18px; height: 18px; border-radius: 50%; background: var(--red-500); }

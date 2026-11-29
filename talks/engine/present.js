@@ -26,8 +26,11 @@ export async function startProjector({ talkId }) {
   const qrBig = el('div', { class: 'qr-big' });
   const qrOverlay = el('div', { class: 'overlay qr-overlay', hidden: true }, [qrBig, el('p', { class: 'qr-url' }, SHORT_LIVE), el('p', { class: 'qr-sub' }, 'Vote, react, follow along.')]);
   const blank = el('div', { class: 'overlay blank', hidden: true });
+  // recording: a one-off white flash when it starts (a sync frame for the camera), then a small red dot
+  const recFlash = el('div', { class: 'rec-flash', hidden: true });
+  const recDot = el('div', { class: 'rec-dot', hidden: true, 'aria-label': 'Recording' });
   const help = el('div', { class: 'overlay help', hidden: true }, helpContent());
-  const stage = el('div', { class: 'stage', style: `width:${W}px;height:${H}px` }, [host, rxHost, corner, status, qrOverlay, blank, help]);
+  const stage = el('div', { class: 'stage', style: `width:${W}px;height:${H}px` }, [host, rxHost, corner, status, qrOverlay, blank, recFlash, recDot, help]);
   const viewport = el('div', { class: 'viewport' }, stage);
   document.body.append(viewport);
   const fit = () => {
@@ -145,9 +148,15 @@ export async function startProjector({ talkId }) {
     view.cur = null; view.show(pos); // re-attach poll/results listeners for the new run
     dispatchEvent(new Event('live-status'));
   });
+  let recId = null;
   live.addEventListener('control', ({ detail }) => {
     const c = detail.control;
     setBlank(!!c.blank);
+    const rid = c.rec?.id || null;
+    if (rid !== recId) {
+      if (rid && !detail.first) { recFlash.hidden = false; recFlash.classList.remove('go'); void recFlash.offsetWidth; recFlash.classList.add('go'); setTimeout(() => { recFlash.hidden = true; }, 900); }
+      recId = rid; recDot.hidden = !rid;
+    }
     if (detail.first && !detail.foreign) { /* our own initial write */ }
     else if (detail.first && !hashPos) render(detail.pos, { write: false });
     else if (detail.first && hashPos) live.navigate(pos);

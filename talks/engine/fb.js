@@ -57,6 +57,7 @@ export const paths = {
   control: (t, r) => `talks/${t}/runs/${r}/private/control`,
   secret: (t, r) => `talks/${t}/runs/${r}/private/secret`,
   heartbeat: (t, r) => `talks/${t}/runs/${r}/private/heartbeat`,
+  events: (t, r) => `talks/${t}/runs/${r}/events`, // recording log: presenter-only, server-timestamped
   poll: (t, r, p) => `talks/${t}/runs/${r}/polls/${p}`,
   votes: (t, r, p) => `talks/${t}/runs/${r}/polls/${p}/votes`,
   vote: (t, r, p, u) => `talks/${t}/runs/${r}/polls/${p}/votes/${u}`,
