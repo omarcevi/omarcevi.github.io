@@ -6,7 +6,7 @@
 // Optional: nodes: [{ id, label, kind: 'end'|'agent'|'code'|'gate', sub }] (default Issue → Planner → Coder → Reviewer → PR),
 //   iterNode (default 'reviewer'), checkpoints: true (a marker on every edge), beat.back: 'a>b' (that edge flows backward).
 // Text comes only from the decrypted deck.
-import { el } from './util.js';
+import { el, assetUrl } from './util.js';
 
 const NODES = [
   { id: 'issue', label: 'Issue', kind: 'end' },
@@ -15,6 +15,9 @@ const NODES = [
   { id: 'reviewer', label: 'Reviewer', kind: 'agent' },
   { id: 'pr', label: 'PR', kind: 'end' },
 ];
+// design-system icons per node id (a run's node may name its own `icon`)
+const ICONS = { issue: 'assignment', planner: 'list', coder: 'code-dots', reviewer: 'find-in-page', tests: 'assessment', gate: 'person', pr: 'publish' };
+const icon = (n) => { const name = n.icon || ICONS[n.id]; return name ? el('i', { class: 'ic pipe-ic', style: `--i:url(${assetUrl(`/talks/assets/icons/gde/${name}.svg`)})`, 'aria-hidden': 'true' }) : null; };
 
 export class PipelineView {
   constructor(slot, run) {
@@ -35,7 +38,7 @@ export class PipelineView {
       const sub = n.sub ?? (n.id === 'issue' ? r.issue?.ref : n.id === 'pr' ? r.pr?.ref : null);
       const badge = el('span', { class: 'pipe-badge', hidden: true });
       const box = el('div', { class: `pipe-node ${n.kind}`, 'data-node': n.id }, [
-        el('p', { class: 'pipe-name' }, n.label),
+        el('div', { class: 'pipe-head' }, [icon(n), el('p', { class: 'pipe-name' }, n.label)]),
         sub ? el('p', { class: 'pipe-sub' }, sub) : null,
         n.id === iterNode ? (this.iter = el('p', { class: 'pipe-iter', hidden: true })) : null,
         badge,

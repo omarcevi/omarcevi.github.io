@@ -77,6 +77,7 @@ export function preloadDeckAssets(data) {
   const json = JSON.stringify(data);
   const urls = new Set(json.match(ASSET_RE) || []);
   for (const m of json.matchAll(/"icon":"([\w-]+)"/g)) urls.add(`/talks/assets/icons/gde/${m[1]}.svg`);
+  if (data.pipelines) for (const n of ['assignment', 'list', 'code-dots', 'find-in-page', 'assessment', 'person', 'publish']) urls.add(`/talks/assets/icons/gde/${n}.svg`);
   return Promise.all([...urls].map(async (u) => {
     try { const r = await fetch(u); if (r.ok) assetMap.set(u, URL.createObjectURL(await r.blob())); } catch { /* keep the network URL */ }
   })).then(() => assetMap.size);
