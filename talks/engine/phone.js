@@ -21,7 +21,7 @@ const T = TR ? {
 };
 document.documentElement.lang = TR ? 'tr' : 'en';
 
-export async function startPhone({ talkId, talkTitle, footer, publicUrl, linkedin }) {
+export async function startPhone({ talkId, talkTitle, footer, publicUrl, linkedin, eyebrow = 'AI ENGINEERING · 5 STEPS', stepCount = 5 }) {
   const app = document.getElementById('app');
   const pill = el('div', { class: 'pill', hidden: true }, T.reconnecting);
   const main = el('main', { class: 'ph-main' });
@@ -117,7 +117,7 @@ export async function startPhone({ talkId, talkTitle, footer, publicUrl, linkedi
       // a cached copy can be stale (open:false from the last time we left this slide): wait for the server
       dlog(`poll doc open=${s.data()?.open} cache=${s.metadata.fromCache ? 1 : 0}`);
       if (s.metadata.fromCache) return;
-      poll = s.exists() ? { id: pollId, ...s.data() } : null; render(true);
+      poll = s.exists() ? { id: pollId, ...s.data() } : null; render(); // redraw only on a real change: a forced redraw swaps the buttons under a finger mid-tap
     }, () => {});
   }
 
@@ -129,8 +129,8 @@ export async function startPhone({ talkId, talkTitle, footer, publicUrl, linkedi
     const step = Number.isInteger(run?.step) ? run.step : 0;
     return el('div', { class: 'ph-head' }, [
       el('div', { class: 'ph-top' }, [
-        el('p', { class: 'ph-eyebrow' }, 'AI ENGINEERING · 5 STEPS'),
-        el('div', { class: 'ph-steps', 'aria-label': step ? `Step ${step} of 5` : '' }, [1, 2, 3, 4, 5].map((k) => el('b', { class: k === step ? 'now' : k < step ? 'done' : '' }, String(k)))),
+        el('p', { class: 'ph-eyebrow' }, eyebrow),
+        el('div', { class: 'ph-steps', 'aria-label': step ? `Step ${step} of ${stepCount}` : '' }, Array.from({ length: stepCount }, (_, i) => i + 1).map((k) => el('b', { class: k === step ? 'now' : k < step ? 'done' : '' }, String(k)))),
       ]),
       el('h1', { class: 'ph-title' }, title),
     ]);
