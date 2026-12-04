@@ -32,7 +32,7 @@ export class DemoPlayer {
       el('div', { class: 'insp' }, [
         el('p', { class: 'insp-title' }, d.panelTitle || 'Under the hood'),
         this.panel,
-        d.illustrative !== false ? el('p', { class: 'illustrative' }, 'Illustrative') : null,
+        d.illustrative !== false ? el('p', { class: 'illustrative' }, typeof d.illustrative === 'string' ? d.illustrative : 'Illustrative') : null,
       ]),
       this.caption,
     );

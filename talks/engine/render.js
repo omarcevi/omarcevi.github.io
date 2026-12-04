@@ -5,6 +5,14 @@ import { renderDiagram } from './diagram.js';
 import { DemoPlayer } from './demo.js';
 import { PipelineView } from './pipeline.js';
 import { renderMap, renderSteps } from './archmap.js';
+import { mountWidget } from './widgets.js';
+
+// UI strings on the projector; a deck with settings.lang 'tr' gets Turkish ones.
+const STR = {
+  en: { poll: 'Poll', of: 'of', vote: 'Vote on your phone', vote1: 'vote', votes: 'votes', sofar: ' so far', after: 'Results after voting', closed: 'Voting closed', offline: 'Live results unavailable', before: 'Before', afterT: 'After', change: 'Change', gain: 'Biggest gain', pts: 'pts' },
+  tr: { poll: 'Anket', of: '/', vote: 'Telefonunuzdan oy verin', vote1: 'oy', votes: 'oy', sofar: '', after: 'Sonuçlar oylamadan sonra', closed: 'Oylama kapandı', offline: 'Canlı sonuçlar yok', before: 'Önce', afterT: 'Sonra', change: 'Değişim', gain: 'En çok artan', pts: 'puan' },
+};
+let S = STR.en;
 
 export const STEP_COLORS = { 0: 'none', 1: 'blue', 2: 'red', 3: 'yellow', 4: 'green', 5: 'blue' };
 
@@ -18,7 +26,8 @@ export class SlideView {
   // ctx: { live: () => LiveSession|null, liveUrl: () => string, publicUrl, onDemoStep }
   constructor(host, deck, ctx) {
     this.host = host; this.deck = deck; this.ctx = ctx;
-    this.cur = null; this.node = null; this.cleanup = []; this.poll = null; this.demo = null; this.pipe = null;
+    this.cur = null; this.node = null; this.cleanup = []; this.poll = null; this.demo = null; this.pipe = null; this.widgets = [];
+    S = STR[deck.data.settings?.lang] || STR.en;
   }
 
   show(pos) {
@@ -30,10 +39,11 @@ export class SlideView {
     if (this.demo) this.demo.go(pos.step, changed ? null : prev.step, { enter: changed && !!prev && prev.slide < pos.slide });
     if (this.poll) this.poll.setStep(pos.step);
     if (this.pipe) this.pipe.go(pos.step);
+    for (const w of this.widgets) w.go(pos.step);
   }
 
   mount(i, prev) {
-    this.cleanup.forEach((f) => f()); this.cleanup = []; this.poll = null; this.demo = null; this.pipe = null;
+    this.cleanup.forEach((f) => f()); this.cleanup = []; this.poll = null; this.demo = null; this.pipe = null; this.widgets = [];
     const s = this.deck.slides[i];
     const node = el('section', { class: `slide type-${s.type} accent-${s.accent || 'none'}`, 'data-id': s.id, 'data-index': i });
     node.innerHTML = rewriteAssets(s.html || '');
@@ -81,6 +91,7 @@ export class SlideView {
     if (s.type === 'demo') this.demo = new DemoPlayer(node.querySelector('.demo-root') || node, this.deck.data.demos[s.demo]);
     const pslot = node.querySelector('[data-pipeline]');
     if (pslot) this.pipe = new PipelineView(pslot, this.deck.data.pipelines?.[pslot.dataset.pipeline]);
+    node.querySelectorAll('[data-widget]').forEach((slot) => { const w = mountWidget(slot, this.deck.data.widgets?.[slot.dataset.widget]); if (w) this.widgets.push(w); });
     if (this.poll) this.cleanup.push(() => this.poll.destroy());
   }
 
@@ -89,11 +100,11 @@ export class SlideView {
     const a = this.deck.pollDef(aId), b = this.deck.pollDef(bId);
     const cols = node.querySelector('.results-root') || node;
     const scale = a.scale !== false && !!a.scale;
-    const left = new Bars(a.labels, { scale, title: 'Before', short: scale });
-    const right = new Bars(b.labels, { scale, title: 'After', short: scale });
-    const delta = el('div', { class: 'delta' }, [el('p', { class: 'label' }, scale ? 'Change' : 'Biggest gain'), el('p', { class: 'stat delta-val' }, '–'),
+    const left = new Bars(a.labels, { scale, title: S.before, short: scale });
+    const right = new Bars(b.labels, { scale, title: S.afterT, short: scale });
+    const delta = el('div', { class: 'delta' }, [el('p', { class: 'label' }, scale ? S.change : S.gain), el('p', { class: 'stat delta-val' }, '–'),
       scale ? null : el('p', { class: 'title delta-opt' }, '')]);
-    const offline = el('p', { class: 'live-unavailable', hidden: true }, 'Live results unavailable');
+    const offline = el('p', { class: 'live-unavailable', hidden: true }, S.offline);
     if (this.ctx.staticVotes) offline.textContent = '';
     cols.append(el('div', { class: `results-grid${scale ? '' : ' shift'}` }, [left.node, delta, right.node]), offline);
     left.reveal(true); right.reveal(true);
@@ -105,7 +116,7 @@ export class SlideView {
         let best = -1, gain = 0;
         pb.forEach((v, i) => { if (v - pa[i] > gain) { gain = v - pa[i]; best = i; } });
         const v = delta.querySelector('.delta-val');
-        v.textContent = tot && best >= 0 ? `+${Math.round(gain)} pts` : '–';
+        v.textContent = tot && best >= 0 ? `+${Math.round(gain)} ${S.pts}` : '–';
         v.classList.toggle('up', !!tot && best >= 0);
         delta.querySelector('.delta-opt').textContent = tot && best >= 0 ? b.labels[best] : '';
         right.rows.forEach((r, i) => r.row.classList.toggle('gain', !!tot && i === best));
@@ -150,7 +161,7 @@ export class Bars {
       title ? el('p', { class: 'bars-title' }, title) : null,
       el('div', { class: 'bars-rows' }, this.rows.map((r) => r.row)),
       el('div', { class: 'bars-foot' }, [
-        el('p', { class: 'bars-total' }, [this.total, ' votes']),
+        el('p', { class: 'bars-total' }, [this.total, ` ${S.votes}`]),
         scale ? el('div', { class: 'bars-avg-wrap empty' }, [el('p', { class: 'label' }, 'avg'), this.avgEl]) : null,
       ]),
     ]);
@@ -178,7 +189,7 @@ class PollView {
   constructor(node, poll, ctx, meta = {}) {
     this.ctx = ctx; this.poll = poll; this.unsub = null; this.counts = poll.labels.map(() => 0); this.revealed = false;
     const root = node.querySelector('.poll-root') || node;
-    node.classList.add('poll-p2');
+    node.classList.add(poll.game ? 'poll-game' : 'poll-p2');
     this.qr = el('div', { class: 'qr-slot pv-qr' });
     const drawQr = () => this.qr.replaceChildren(qrSvg(ctx.liveUrl()));
     drawQr();
@@ -192,14 +203,14 @@ class PollView {
       const row = el('div', { class: 'pv-row' }, [fill, el('b', {}, String(i + 1)), el('span', {}, text), pct]);
       return { row, fill, pct };
     });
-    this.total = el('span', { class: 'pv-total' }, '0 votes so far');
-    this.right = el('span', { class: 'pv-right' }, 'Results after voting');
-    this.offline = el('p', { class: 'pv-offline', hidden: true }, 'Live results unavailable');
+    this.total = el('span', { class: 'pv-total' }, `0 ${S.votes}${S.sofar}`);
+    this.right = el('span', { class: 'pv-right' }, S.after);
+    this.offline = el('p', { class: 'pv-offline', hidden: true }, S.offline);
     root.append(
       el('div', { class: 'pv-left' }, [
-        el('p', { class: 'pv-kicker' }, meta.index ? `Poll · ${meta.index} of ${meta.count}` : 'Poll'),
+        el('p', { class: 'pv-kicker' }, poll.kicker || (meta.index ? `${S.poll} · ${meta.index} ${S.of} ${meta.count}` : S.poll)),
         el('h1', { class: 'pv-q' }, poll.question),
-        el('div', { class: 'pv-foot' }, [this.qr, el('p', { class: 'pv-cta' }, ['Vote on your phone', el('small', {}, 'omarcevi.dev/live')])]),
+        el('div', { class: 'pv-foot' }, [this.qr, el('p', { class: 'pv-cta' }, [S.vote, el('small', {}, 'omarcevi.dev/live')])]),
       ]),
       el('div', { class: 'pv-main' }, [el('div', { class: 'pv-rows' }, this.rows.map((r) => r.row)), el('div', { class: 'pv-meta' }, [this.total, this.right]), this.offline]),
     );
@@ -228,9 +239,9 @@ class PollView {
       r.row.classList.toggle('top', this.revealed && i === top);
     });
     const avg = total ? (this.counts.reduce((a, c, i) => a + c * (i + 1), 0) / total).toFixed(1) : null;
-    this.total.textContent = `${total} ${total === 1 ? 'vote' : 'votes'}${this.revealed ? '' : ' so far'}`;
+    this.total.textContent = `${total} ${total === 1 ? S.vote1 : S.votes}${this.revealed ? '' : S.sofar}`;
     if (this.revealed) this.right.replaceChildren(...(this.poll.scale && avg ? ['avg ', el('b', {}, avg)] : []));
-    else this.right.textContent = this.closed ? 'Voting closed' : 'Results after voting';
+    else this.right.textContent = this.closed ? S.closed : S.after;
   }
   setStep(step) { this.revealed = step >= 1; this.paint(); }
   destroy() { if (this.unsub) this.unsub(); if (this.pollUnsub) this.pollUnsub(); removeEventListener('live-status', this.onLive); removeEventListener('live-code', this.onCode); }

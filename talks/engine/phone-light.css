@@ -1,0 +1,20 @@
+/* Audience phone, GDE light theme (talks that load it after phone.css): white page, the step color is a top band
+   and the title color (core colors only at 24px+; yellow never as text). Tiles are raised grey; chosen poll = green. */
+:root { --bg: #fff; --fg: #20344b; --tile: #f2f3f4; --tile-ink: #20344b; --line: rgba(32, 52, 75, .16); --band: #f2f3f4; color-scheme: light; }
+body[data-accent] { --bg: #fff; --fg: #20344b; }
+body[data-accent="blue"] { --band: var(--blue); --title: var(--blue); }
+body[data-accent="red"] { --band: var(--red); --title: var(--red); }
+body[data-accent="green"] { --band: var(--green); --title: var(--green); }
+body[data-accent="yellow"] { --band: var(--yellow); --title: var(--navy); }
+body { border-top: 10px solid var(--band); transition: border-color .4s ease; }
+:focus-visible { outline-color: #4285f4; }
+.ph-title { color: var(--title, var(--fg)); }
+.ph-muted, .ph-eyebrow, .ph-label, .ph-foot { opacity: 1; color: #586778; }
+.ph-state { background: #f2f3f4; }
+.ph-opt b { background: #fff; }
+.ph-btn { background: #20344b; color: #fff; }
+.ph-btn.ghost { background: transparent; color: #20344b; }
+.ph-rx.cooling .ring { background: rgba(32, 52, 75, .1); }
+.ph-sic:not(.mask) { background: #20344b; border-radius: 50%; padding: 4px; width: 28px; height: 28px; }
+.pill { background: #20344b; }
+.ph-steps:empty { display: none; }
