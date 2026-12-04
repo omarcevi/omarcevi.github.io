@@ -315,3 +315,57 @@ html[data-theme="light"], [data-theme="light"] body, [data-theme="light"] .gate,
 [data-theme="light"] .results-grid .bar-row { grid-template-columns: 270px 1fr 150px; }
 [data-theme="light"] .results-grid .bar-label { font-size: 32px; }
 .slide .ra-cover .display { text-wrap: wrap; font-size: 150px; line-height: 156px; }
+
+/* fix slides open on the problem, then swap to the fix (retrieval-almost) */
+.ra-tag.problem { --accent-fill: var(--halftone-red); }
+.ra-swap[data-step]:not(.built) { display: none; }
+.ra-swap[data-step].built { animation: ra-swap-in .35s ease both; }
+@keyframes ra-swap-in { from { opacity: 0; transform: translateY(16px); } }
+.ra-recall { display: flex; flex-direction: column; gap: 20px; }
+.ra-recall p { margin: 0; padding: 18px 24px; border-radius: var(--r-sm); background: var(--surface-raised); font: 400 30px/42px var(--sans); color: var(--ink); }
+.ra-recall b { font-weight: 500; }
+.ra-sec .bridge { margin: 0; font: 400 40px/54px var(--sans); max-width: 1500px; }
+.ra-sec .bridge b { font-weight: 600; }
+.ra-hands { margin: 0; font: 500 30px/40px var(--sans); color: var(--ink); }
+.ra-chatwin { flex: 1 0 auto; border-radius: 32px; }
+.ra-chatwin .chat-log { flex: 1 0 auto; min-height: auto; overflow: visible; }
+/* engine.css has a diagram-only `.sm { width: 1744px; height: 700px }`; keep it off the small headlines */
+.ra-h.sm { position: static; width: auto; height: auto; }
+.ra-fix-l:has(.ra-chatwin) { gap: 24px; }
+.ra-chatwin .phone-head { padding-bottom: 12px; }
+.ra-chatwin .chat-log { padding-top: 14px; }
+.ra-xenc { width: 100%; max-width: 720px; height: auto; overflow: visible; }
+.ra-xenc text { font: 500 24px var(--sans); fill: var(--ink); }
+.ra-xenc text.lbl { font: 500 20px var(--mono); fill: var(--ink-muted); letter-spacing: .02em; }
+.ra-xenc text.note { font: 400 22px var(--sans); fill: var(--ink-muted); }
+.ra-xenc rect.b { fill: var(--surface-raised); stroke: var(--line); stroke-width: 2; }
+.ra-xenc rect.k { fill: var(--halftone-yellow); }
+.ra-xenc path { fill: none; stroke: var(--ink-muted); stroke-width: 2; }
+.ra-xenc marker path { fill: var(--ink-muted); stroke: none; }
+.ra-xenc rect.q { fill: var(--halftone-blue); }
+.ra-xenc text.qt { fill: var(--ink); font-size: 28px; }
+.ra-xenc rect.x { stroke-dasharray: 8 6; fill: none; }
+.ra-xenc text.dim { fill: var(--ink-muted); text-decoration: line-through; }
+.ra-xenc text.bad { fill: var(--red-500); font-weight: 500; }
+.ra-xenc text.note.ink { fill: var(--ink); }
+.ra-rows.ill { gap: 28px; justify-content: flex-start; padding-top: 12px; }
+.ra-rows.ill .ra-rowi { grid-template-columns: 76px minmax(0, 1fr) 760px; gap: 40px; align-items: center; }
+.ra-rows.ill .ra-rowi p { font-size: 28px; line-height: 38px; }
+.ra-ill { width: 760px; height: auto; }
+.ra-ill polygon.plane { fill: var(--surface-raised); stroke: var(--line); stroke-width: 2; }
+.ra-ill line.e { stroke: var(--ink-muted); stroke-width: 1.5; opacity: .45; }
+.ra-ill circle.nd { fill: var(--ink-muted); }
+.ra-ill circle.entry { fill: var(--ink); }
+.ra-ill circle.hit { fill: var(--blue-500); }
+.ra-ill path.hop { stroke: var(--blue-500); stroke-width: 4; }
+.ra-ill path.drop { stroke: var(--blue-500); stroke-width: 3; stroke-dasharray: 6 6; }
+.ra-ill path.dash { stroke-dasharray: 8 6; }
+.ra-ill marker path { fill: var(--ink-muted); }
+#hn-a path { fill: var(--blue-500); }
+.ra-xenc text.lbl.ink { fill: var(--ink); }
+.ra-closing:has(.ra-recap) { grid-template-columns: 1fr 820px; }
+.ra-recap { display: flex; flex-direction: column; gap: 32px; padding: 48px; background: var(--surface-raised); border: 2px solid var(--line); border-radius: 32px; }
+.ra-recap .lbl { margin: 0; font: 500 26px/1 var(--mono); color: var(--ink-muted); letter-spacing: .04em; text-transform: uppercase; }
+.ra-recap .ra-take-i { grid-template-columns: 80px 1fr; gap: 28px; }
+.ra-recap .ra-take-i .n { width: 80px; height: 80px; font-size: 48px; }
+.ra-recap .ra-take-i p { margin: 0; font: 500 38px/48px var(--sans); }
