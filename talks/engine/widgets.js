@@ -71,7 +71,7 @@ class RankedView {
     const cutAt = Math.min(this.cutoff, order.length);
     this.cut.style.transform = `translateY(${cutAt * (this.rowH + this.gap) + 6}px)`;
     this.cut.hidden = order.length <= this.cutoff && !b.showCut;
-    this.moreEl.textContent = b.more ? `… ${b.more} daha` : '';
+    this.moreEl.textContent = b.more ? `… ${b.more} more` : '';
     this.moreEl.style.transform = `translateY(${y(order.length)}px)`;
   }
 }
@@ -138,7 +138,7 @@ class BlueGreenView {
         el('div', { class: 'bg-g-row' }, [el('span', {}, def.a.name), el('div', { class: 'bg-g-track' }, el('i', { style: `width:${g.a * 100}%` })), el('b', {}, g.a.toFixed(2))]),
         el('div', { class: 'bg-g-row b' }, [el('span', {}, def.b.name), el('div', { class: 'bg-g-track' }, el('i', { style: `width:${g.b * 100}%` })), el('b', {}, g.b.toFixed(2))]),
       ]),
-      el('p', { class: 'bg-gate-m' }, [g.metric, el('span', { class: 'bg-pass' }, g.pass || '✓ geçti')]),
+      el('p', { class: 'bg-gate-m' }, [g.metric, el('span', { class: 'bg-pass' }, g.pass || '✓ passed')]),
     ]);
     this.rb = el('div', { class: 'bg-rollback' }, [el('span', {}, def.rollback || 'rollback')]);
     this.note = el('p', { class: 'bg-note' });
