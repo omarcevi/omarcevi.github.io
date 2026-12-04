@@ -51,7 +51,8 @@ export class ReactionLayer {
     const x = 6 + Math.random() * 88;
     const drift = (Math.random() * 2 - 1) * 60;
     const n = el('div', { class: `reaction ${cls}`, style: `left:${x}%;--drift:${drift}px` }, text);
-    n.addEventListener('animationend', () => { n.remove(); this.visible--; });
+    // only the float's own animation ends it; the ×N pulse on a child bubbles up here too and must not remove it
+    n.addEventListener('animationend', (e) => { if (e.target !== n) return; n.remove(); this.visible--; });
     this.visible++;
     this.host.append(n);
     return n;

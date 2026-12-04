@@ -3,10 +3,16 @@
 import { svg, assetUrl } from './util.js';
 
 const LEVEL_COLOR = { 0: 'neutral', 1: 'blue', 2: 'red', 3: 'yellow', 4: 'green', 5: 'blue' };
-const COLORS = { neutral: '#c7ccd2', blue: '#57caff', red: '#ff7daf', yellow: '#ffd427', green: '#5cdb6d' };
+const COLORS_NAVY = { neutral: '#c7ccd2', blue: '#57caff', red: '#ff7daf', yellow: '#ffd427', green: '#5cdb6d' };
+// light theme: strokes and badges in the core colors; halftones only as box fills (CSS), never as text
+const COLORS_LIGHT = { neutral: '#586778', blue: '#4285f4', red: '#ea4335', yellow: '#f9ab00', green: '#34a853' };
+let COLORS = COLORS_NAVY;
 
 export function renderDiagram(slot, def, { level = 5, animateFrom = level - 1, tags = false } = {}) {
   if (!def) return;
+  COLORS = document.documentElement.dataset.theme === 'light' ? COLORS_LIGHT : COLORS_NAVY;
+  // `until`: a node or edge drawn up to (not including) that level, e.g. a direct arrow later split by a new box
+  const shown = (o) => o.level <= level && !(o.until != null && level >= o.until);
   const [W, H] = def.viewBox;
   const root = svg('svg', { viewBox: `0 0 ${W} ${H}`, class: 'dg', role: 'img', 'aria-label': `Architecture diagram, step ${level}` });
   const defs = svg('defs');
@@ -23,7 +29,7 @@ export function renderDiagram(slot, def, { level = 5, animateFrom = level - 1, t
   const prior = (o) => !tags && level > 0 && o.level < level;
 
   for (const e of def.edges) {
-    if (e.level > level) continue;
+    if (!shown(e)) continue;
     const c = colorOf(e);
     const d = e.pts.map((p, i) => `${i ? 'L' : 'M'}${p[0]},${p[1]}`).join(' ');
     const path = svg('path', {
@@ -35,7 +41,7 @@ export function renderDiagram(slot, def, { level = 5, animateFrom = level - 1, t
   }
 
   for (const n of def.nodes) {
-    if (n.level > level) continue;
+    if (!shown(n)) continue;
     const c = colorOf(n);
     const g = svg('g', { class: `dg-node k-${n.kind || 'box'} c-${c}${isNew(n) ? ' enter' : ''}${prior(n) ? ' prior' : (n.level === level && level > 0 && !tags ? ' current' : '')}`, 'data-id': n.id });
     const target = n.kind === 'loop' ? gLoops : gNodes;
@@ -69,14 +75,14 @@ export function renderDiagram(slot, def, { level = 5, animateFrom = level - 1, t
       const tx = n.x + n.w - (n.kind === 'loop' ? 4 : 0), ty = n.y + (n.kind === 'loop' ? 0 : n.h);
       gTags.append(svg('g', { class: 'dg-tag' }, [
         svg('circle', { cx: tx, cy: ty, r: 19, fill: COLORS[c] }),
-        svg('text', { x: tx, y: ty + 7, 'text-anchor': 'middle', class: 'dg-tag-n' }, String(n.level)),
+        svg('text', { x: tx, y: ty + 7, 'text-anchor': 'middle', class: 'dg-tag-n' }, String(n.tag ?? n.level)),
       ]));
     }
   }
   // fit the view to what is visible at this level, so early levels fill the slide instead of a corner
   let x0 = Infinity, y0 = Infinity, x1 = -Infinity, y1 = -Infinity;
-  for (const n of def.nodes) if (n.level <= level) { x0 = Math.min(x0, n.x); y0 = Math.min(y0, n.y); x1 = Math.max(x1, n.x + n.w); y1 = Math.max(y1, n.y + n.h); }
-  for (const e of def.edges) if (e.level <= level) for (const [x, y] of e.pts) { x0 = Math.min(x0, x); y0 = Math.min(y0, y); x1 = Math.max(x1, x); y1 = Math.max(y1, y); }
+  for (const n of def.nodes) if (shown(n)) { x0 = Math.min(x0, n.x); y0 = Math.min(y0, n.y); x1 = Math.max(x1, n.x + n.w); y1 = Math.max(y1, n.y + n.h); }
+  for (const e of def.edges) if (shown(e)) for (const [x, y] of e.pts) { x0 = Math.min(x0, x); y0 = Math.min(y0, y); x1 = Math.max(x1, x); y1 = Math.max(y1, y); }
   if (Number.isFinite(x0)) { const p = 30; root.setAttribute('viewBox', `${x0 - p} ${y0 - p} ${x1 - x0 + 2 * p} ${y1 - y0 + 2 * p}`); }
   slot.replaceChildren(root);
 }
