@@ -184,7 +184,6 @@ button { font: inherit; color: inherit; }
 /* ---------- diagram ---------- */
 .diagram { flex: 1; min-height: 0; display: flex; align-items: center; justify-content: center; }
 .dg { width: 100%; height: 100%; overflow: visible; }
-.dg.cam { overflow: hidden; }
 .dg-box { fill: var(--surface-raised); stroke-width: 3; }
 .dg-node.c-neutral .dg-box { stroke: rgba(255, 255, 255, .45); }
 .k-group > .dg-box { fill: rgba(255, 255, 255, .04); }
