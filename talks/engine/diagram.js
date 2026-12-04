@@ -85,4 +85,76 @@ export function renderDiagram(slot, def, { level = 5, animateFrom = level - 1, t
   for (const e of def.edges) if (shown(e)) for (const [x, y] of e.pts) { x0 = Math.min(x0, x); y0 = Math.min(y0, y); x1 = Math.max(x1, x); y1 = Math.max(y1, y); }
   if (Number.isFinite(x0)) { const p = 30; root.setAttribute('viewBox', `${x0 - p} ${y0 - p} ${x1 - x0 + 2 * p} ${y1 - y0 + 2 * p}`); }
   slot.replaceChildren(root);
+  if (def.camera && !tags && Number.isFinite(x0)) startCamera(slot, root, def, level, shown, [x0 - 30, y0 - 30, x1 - x0 + 60, y1 - y0 + 60]);
+}
+
+// Opt-in camera (def.camera): when the diagram becomes visible it starts on the whole picture, then glides in
+// to the part this level adds, so the new box is big and readable. Level 0 gets a tour along the pipeline instead.
+// def.camera = { pad: 110, minW: 900, focus: { [level]: [x, y, w, h] }, tour: true }
+function startCamera(slot, root, def, level, shown, full) {
+  const cam = def.camera;
+  root.classList.add('cam');
+  const box = (list) => {
+    let a = Infinity, b = Infinity, c = -Infinity, d = -Infinity;
+    for (const o of list) {
+      const pts = o.pts || [[o.x, o.y], [o.x + o.w, o.y + o.h]];
+      for (const [x, y] of pts) { a = Math.min(a, x); b = Math.min(b, y); c = Math.max(c, x); d = Math.max(d, y); }
+    }
+    return [a, b, c - a, d - b];
+  };
+  const fresh = [...def.nodes, ...def.edges].filter((o) => shown(o) && o.level === level && o.kind !== 'loop');
+  const fresh2 = fresh.length ? fresh : def.nodes.filter((o) => shown(o) && o.level === level);
+  const pad = cam.pad ?? 110;
+  const grow = ([x, y, w, h]) => [x - pad, y - pad, w + 2 * pad, h + 2 * pad];
+  const focus = cam.focus?.[level] || (fresh2.length ? grow(box(fresh2)) : null);
+  // expand a rect to the slot's aspect ratio (centered), keep it at least minW wide, and keep it inside `full` when it fits
+  const fit = ([x, y, w, h], A, clamp = true) => {
+    w = Math.max(w, cam.minW ?? 900);
+    if (w / h < A) { const nw = h * A; x -= (nw - w) / 2; w = nw; } else { const nh = w / A; y -= (nh - h) / 2; h = nh; }
+    if (clamp) {
+      const F = fit(full, A, false);
+      if (w <= F[2]) x = Math.min(Math.max(x, F[0]), F[0] + F[2] - w);
+      if (h <= F[3]) y = Math.min(Math.max(y, F[1]), F[1] + F[3] - h);
+    }
+    return [x, y, w, h];
+  };
+  const set = (r) => root.setAttribute('viewBox', r.map((v) => v.toFixed(1)).join(' '));
+  const lerp = (a, b, k) => a.map((v, i) => v + (b[i] - v) * k);
+  const ease = (k) => (k < 0.5 ? 4 * k * k * k : 1 - Math.pow(-2 * k + 2, 3) / 2);
+  let raf = 0, wasHidden = true;
+  const run = () => {
+    const { width, height } = slot.getBoundingClientRect();
+    if (!width || !height) { wasHidden = true; return; }
+    const A = width / height;
+    const F = fit(full, A, false);
+    // keyframes: [time ms, rect]; the last one is where the camera rests
+    let keys;
+    if (level === 0 && cam.tour) {
+      const nodes = def.nodes.filter((n) => shown(n)).sort((a, b) => a.x - b.x);
+      const first = fit(grow(box([nodes[0]])), A), last = fit(grow(box([nodes[nodes.length - 1]])), A);
+      keys = [[0, first], [500, first], [3300, last], [3900, last], [5100, F]];
+    } else if (focus) {
+      const R = fit(focus, A);
+      keys = R[2] >= F[2] * 0.92 ? [[0, F]] : [[0, F], [700, F], [2000, R]];
+    } else keys = [[0, F]];
+    cancelAnimationFrame(raf);
+    const end = keys[keys.length - 1][1];
+    if (!wasHidden || matchMedia('(prefers-reduced-motion: reduce)').matches) { set(end); return; }
+    wasHidden = false;
+    const t0 = performance.now();
+    const tick = (now) => {
+      const t = now - t0;
+      let i = keys.findIndex(([kt]) => kt > t);
+      if (i === -1) { set(end); root.dataset.cam = 'done'; return; }
+      const [ta, ra] = keys[i - 1], [tb, rb] = keys[i];
+      set(lerp(ra, rb, ease((t - ta) / (tb - ta))));
+      raf = requestAnimationFrame(tick);
+    };
+    root.dataset.cam = 'moving';
+    set(keys[0][1]);
+    raf = requestAnimationFrame(tick);
+  };
+  slot._camRO?.disconnect();
+  slot._camRO = new ResizeObserver(run);
+  slot._camRO.observe(slot);
 }
