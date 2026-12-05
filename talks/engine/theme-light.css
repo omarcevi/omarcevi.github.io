@@ -369,3 +369,16 @@ html[data-theme="light"], [data-theme="light"] body, [data-theme="light"] .gate,
 .ra-recap .ra-take-i { grid-template-columns: 80px 1fr; gap: 28px; }
 .ra-recap .ra-take-i .n { width: 80px; height: 80px; font-size: 48px; }
 .ra-recap .ra-take-i p { margin: 0; font: 500 38px/48px var(--sans); }
+.about-row.ra-logos { gap: 32px; }
+.about-row.ra-logos .logo-tile { width: 440px; height: 220px; }
+.about-row.ra-logos .logo-tile img { max-width: 400px; max-height: 170px; width: auto; height: 170px; object-fit: contain; }
+.ra-scale { flex: 1; display: grid; grid-template-columns: 1fr 1fr; gap: 48px; align-items: start; padding-top: 8px; }
+.ra-scale-c { display: flex; flex-direction: column; gap: 28px; padding: 40px; background: var(--surface-raised); border: 2px solid var(--line); border-radius: 32px; }
+.ra-scale-c h3 { margin: 0; display: flex; align-items: center; gap: 20px; font: 500 40px/48px var(--sans); }
+.ra-scale-c h3 .n { flex: none; width: 64px; height: 64px; border-radius: var(--r-lg); display: grid; place-items: center; background: var(--halftone-green); font: 500 38px/1 var(--sans); }
+.ra-scale-ill { max-width: 100%; }
+.ra-scale-ill circle.u { fill: var(--halftone-blue); }
+.ra-scale-c ul { margin: 0; padding-left: 1.1em; display: flex; flex-direction: column; gap: 10px; font: 400 28px/38px var(--sans); color: var(--ink); }
+.ra-scale-next { margin: 0; font: 400 40px/52px var(--sans); }
+.ra-scale-next b { font-weight: 600; }
+.ra-closing .contact .title { font-size: 72px; line-height: 80px; font-weight: 600; }
