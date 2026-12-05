@@ -97,11 +97,13 @@ export async function startPhone({ talkId, talkTitle, footer, publicUrl, linkedi
   }
 
   async function join() {
+    dlog(`join uid=${String(uid).slice(0, 6)} joined=${joined} code=${code ? 'y' : 'n'}`);
     if (joined || !code || !runId) { render(); return; }
     try {
       await F.setDoc(F.doc(db, paths.joined(talkId, runId, uid)), { at: F.serverTimestamp(), code });
       joined = true;
     } catch (e) {
+      dlog(`join FAILED ${e?.code || e?.message || e}`);
       // already joined (create-only) → fine; wrong/old code → ask to scan again
       const exists = await F.getDoc(F.doc(db, paths.joined(talkId, runId, uid))).then((s) => s.exists()).catch(() => false);
       if (exists) joined = true;
@@ -195,11 +197,13 @@ export async function startPhone({ talkId, talkTitle, footer, publicUrl, linkedi
     navigator.vibrate?.(10);
     btn.classList.add('pop');
     const prev = myVote; myVote = i; render(true);
+    dlog(`vote ${i} sending`);
     try {
       await F.setDoc(F.doc(db, paths.vote(talkId, runId, poll.id, uid)), { value: i, at: F.serverTimestamp() });
       failures = 0;
+      dlog(`vote ${i} ok`);
       try { localStorage.setItem(`live:vote:${runId}:${poll.id}:${uid}`, String(i)); } catch { /* ignore */ }
-    } catch { myVote = prev; failures++; }
+    } catch (e) { myVote = prev; failures++; dlog(`vote ${i} FAILED ${e?.code || e?.message || e}`); }
     render(true);
   }
 
@@ -227,6 +231,7 @@ export async function startPhone({ talkId, talkTitle, footer, publicUrl, linkedi
     main.querySelectorAll('.ph-rx').forEach((b) => { b.classList.remove('cooling'); void b.offsetWidth; b.classList.add('cooling'); });
     btn.classList.remove('pop'); void btn.offsetWidth; btn.classList.add('pop');
     try {
+      dlog(`react ${key} sending`);
       if (n == null) n = await currentN();
       const next = n + 1;
       const b = F.writeBatch(db);
@@ -234,7 +239,9 @@ export async function startPhone({ talkId, talkTitle, footer, publicUrl, linkedi
       b.set(F.doc(db, paths.reaction(talkId, runId, `${uid}_${next}`)), { emoji: key, slide: run.slide | 0, uid, at: F.serverTimestamp() });
       await b.commit();
       n = next; failures = 0;
-    } catch {
+      dlog(`react ${key} ok n=${next}`);
+    } catch (e) {
+      dlog(`react ${key} FAILED ${e?.code || e?.message || e}`);
       n = null; failures++;
       if (failures >= 3) { render(true); setTimeout(() => { failures = 0; render(true); }, 15000); }
     }
