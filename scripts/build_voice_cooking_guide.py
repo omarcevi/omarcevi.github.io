@@ -25,7 +25,8 @@ SLUG = "voice-cooking-assistant"
 BASE = f"/workshops/{SLUG}/"
 OUT = ROOT / "workshops" / SLUG
 REPO = "https://github.com/omarcevi/voice-cooking-assistant"
-CLOUD_SHELL = "https://shell.cloud.google.com/?show=terminal"
+CLOUD_SHELL = ("https://shell.cloud.google.com/cloudshell/editor?cloudshell_git_repo=https://github.com/omarcevi/voice-cooking-assistant.git"
+               "&cloudshell_git_branch=main&cloudshell_tutorial=tutorial.md&cloudshell_workspace=.&show=ide%2Cterminal")
 GUIDE_SHORT = "Voice Cooking Assistant"
 CSS_FROM = ROOT / "workshops" / "cloud-agents-workshop" / "guide.css"   # the multi-page guide styles
 
