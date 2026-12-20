@@ -26,6 +26,7 @@ Türkçe özet: Omar Elcircevi, İstanbul'da yaşayan bir makine öğrenmesi (ML
 
 ## Talks and workshops
 
+- Build a Voice Cooking Assistant with ADK (workshop) — Virtual DevFest Türkiye 2026, 20 December 2026 · Online (StreamYard / YouTube) · [guide](https://omarcevi.dev/workshops/voice-cooking-assistant/) · [repo](https://github.com/omarcevi/voice-cooking-assistant)
 - Retrieval Is All You Need (Almost) — DevFest İzmir 2026, 5 December 2026 · İzmir, Tepekule Congress Center, Bayraklı · [tickets](https://kommunity.com/gdg-izmir/events/devfest-izmir-2026-16cae32b)
 - Finansal Verilerle Yapay Zekâyı Buluşturmak (workshop) — Işık IEEE Computer Society, 18 November 2026 · Istanbul, Işık University Şile Campus (DMF-214) · [guide](https://omarcevi.dev/workshops/pytorch-finance-workshop/) · [repo](https://github.com/omarcevi/pytorch-finance-workshop)
 - Build Your Coding Agent with Google ADK (workshop) — DevFest Kocaeli 2026, 14 November 2026 · Kocaeli, Emexotel · [guide](https://omarcevi.dev/workshops/coding-agent-workshop/) · [repo](https://github.com/omarcevi/coding_agent_workshop)
