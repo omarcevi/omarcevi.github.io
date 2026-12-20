@@ -60,7 +60,7 @@
         <li><a href="/workshops/voice-cooking-assistant/step-1/"><span class="n">1 · First voice agent</span><span class="t">1 min</span></a></li>
         <li><a href="/workshops/voice-cooking-assistant/step-2/"><span class="n">2 · Pick a voice</span><span class="t">1 min</span></a></li>
         <li><a href="/workshops/voice-cooking-assistant/step-3/"><span class="n">3 · Tools</span><span class="t">2 min</span></a></li>
-        <li><a href="/workshops/voice-cooking-assistant/step-4/"><span class="n">4 · Photos and camera</span><span class="t">1 min</span></a></li>
+        <li><a href="/workshops/voice-cooking-assistant/step-4/"><span class="n">4 · Photos and camera</span><span class="t">3 min</span></a></li>
         <li><a href="/workshops/voice-cooking-assistant/step-5/"><span class="n">5 · Server and Cloud Run</span><span class="t">1 min</span></a></li>
         <li class="group">After the steps</li>
         <li><a href="/workshops/voice-cooking-assistant/production/"><span class="n">Production notes</span><span class="t">1 min</span></a></li>
@@ -80,7 +80,7 @@
         <p><strong>429 / RESOURCE_EXHAUSTED.</strong> Quota hit. Wait a minute and close open sessions (close tabs). A new project has a quota of 1000 sessions at once for <code>gemini-3.8-live</code> in <code>us-central1</code>, so a 429 is usually brief.</p>
         <p><strong>404 / model not found.</strong> <code>.env</code> must have <code>GOOGLE_CLOUD_LOCATION=us-central1</code> and <code>LIVE_MODEL=gemini-3.8-live</code>. <code>global</code> doesn't work. Run <code>./lab/setup.sh</code> again to fix it.</p>
         <p><strong><code>PERMISSION_DENIED</code> (deploy).</strong> The permission is still spreading; wait 2 minutes and try again. If it persists, run <code>./lab/setup.sh</code> again.</p>
-        <p><strong>WebSocket closed / "Bağlantı kapandı" (connection closed).</strong> Happens when the tab goes to the background or the network changes. Tap the button again. A session also ends by itself after 15 minutes. If the server log shows <code>rejected origin</code>, make sure you opened the page from the server's own address.</p>
+        <p><strong>WebSocket closed / "Bağlantı kapandı" (connection closed).</strong> Happens when the tab goes to the background or the network changes. Tap the mic button again; if a recipe is on screen, the agent is told which step you were on. A session also ends by itself after 15 minutes. If the server log shows <code>rejected origin</code>, make sure you opened the page from the server's own address.</p>
         <p><strong>I fell behind.</strong> <code>./lab/step.sh N</code> loads that step's code. If there's no <code>.env</code>, it runs setup first.</p>
       </section>
 

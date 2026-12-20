@@ -60,7 +60,7 @@
         <li><a href="/workshops/voice-cooking-assistant/step-1/"><span class="n">1 · First voice agent</span><span class="t">1 min</span></a></li>
         <li><a href="/workshops/voice-cooking-assistant/step-2/"><span class="n">2 · Pick a voice</span><span class="t">1 min</span></a></li>
         <li><a href="/workshops/voice-cooking-assistant/step-3/"><span class="n">3 · Tools</span><span class="t">2 min</span></a></li>
-        <li><a href="/workshops/voice-cooking-assistant/step-4/"><span class="n">4 · Photos and camera</span><span class="t">1 min</span></a></li>
+        <li><a href="/workshops/voice-cooking-assistant/step-4/"><span class="n">4 · Photos and camera</span><span class="t">3 min</span></a></li>
         <li><a class="here" aria-current="page" href="/workshops/voice-cooking-assistant/step-5/"><span class="n">5 · Server and Cloud Run</span><span class="t">1 min</span></a></li>
         <li class="group">After the steps</li>
         <li><a href="/workshops/voice-cooking-assistant/production/"><span class="n">Production notes</span><span class="t">1 min</span></a></li>
@@ -119,7 +119,7 @@
         <p>If it asks whether to create an Artifact Registry repository, answer <strong>Y</strong>. <code>--timeout 3600</code> is for long WebSocket connections; <code>--max-instances 2</code> caps the bill. It took about 75 seconds in our test.</p>
         <p>Open the <code>Service URL</code> from the end of the output on your phone.</p>
         <h3>Expected result</h3>
-        <p>The same page opens on your phone; the mic, photos, camera and timers work.</p>
+        <p>The same page opens on your phone; the mic, mute, photos, camera and timers work.</p>
         <h3>If this fails</h3>
         <ul class="plain"><li><strong><code>PERMISSION_DENIED ... could not resolve source</code>:</strong> the permission <code>setup.sh</code> granted hasn't spread yet. Wait 2 minutes and run the command again.</li><li><strong>The page opens but doesn't connect:</strong> run <code>./lab/check.sh</code>.</li></ul>
       </section>
