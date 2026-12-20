@@ -121,10 +121,17 @@ def inline(text: str) -> str:
     text = re.sub(r"`([^`]+)`", keep, text)
     text = html.escape(text, quote=False)
     text = re.sub(r'\[([^\]]+)\]\(([^)\s]+)(?: "[^"]*")?\)',
-                  lambda m: f'<a href="{html.escape(link(m.group(2)))}">{m.group(1)}</a>', text)
+                  lambda m: f'<a href="{html.escape(link(m.group(2)))}"{new_tab(m.group(2))}>{m.group(1)}</a>', text)
     text = re.sub(r"\*\*(.+?)\*\*", r"<strong>\1</strong>", text)
     text = re.sub(r"(?<![\w*])\*(?!\s)(.+?)(?<!\s)\*(?![\w*])", r"<em>\1</em>", text)
     return re.sub(r"\x00(\d+)\x00", lambda m: codes[int(m.group(1))], text)
+
+
+def new_tab(url: str) -> str:
+    """Cloud Shell opens in its own tab, so the guide stays open next to it."""
+    if url.startswith("https://shell.cloud.google.com"):
+        return ' target="_blank" rel="noopener" aria-label="Open Cloud Shell (opens in a new tab)"'
+    return ""
 
 
 def link(url: str) -> str:
