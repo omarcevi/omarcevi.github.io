@@ -134,6 +134,48 @@ class Diagram:
         if kind == "loop":
             return (f'<g fill="none" stroke="{c}" stroke-width="2"><path d="M{x + 6} {y + 15} a9 9 0 1 1 3 7"/>'
                     f'<path d="M{x + 3} {y + 18} l3 4 4 -3"/></g>')
+        if kind == "mic":
+            return (f'<g fill="none" stroke="{c}" stroke-width="2" stroke-linecap="round"><rect x="{x + 10}" y="{y + 2}" width="10" height="16" rx="5"/>'
+                    f'<path d="M{x + 5} {y + 13} a10 10 0 0 0 20 0 M{x + 15} {y + 23} v5 M{x + 10} {y + 28} h10"/></g>')
+        if kind == "camera":
+            return (f'<g fill="none" stroke="{c}" stroke-width="2" stroke-linejoin="round"><path d="M{x + 2} {y + 9} h7 l3 -4 h6 l3 4 h7 v16 h-26 z"/>'
+                    f'<circle cx="{x + 15}" cy="{y + 16}" r="5"/></g>')
+        if kind == "photo":
+            return (f'<g fill="none" stroke="{c}" stroke-width="2" stroke-linejoin="round"><rect x="{x + 2}" y="{y + 5}" width="26" height="20" rx="3"/>'
+                    f'<circle cx="{x + 10}" cy="{y + 12}" r="2.5"/><path d="M{x + 4} {y + 23} l7 -7 5 5 4 -4 6 6"/></g>')
+        if kind == "speaker":
+            return (f'<g fill="none" stroke="{c}" stroke-width="2" stroke-linejoin="round" stroke-linecap="round">'
+                    f'<path d="M{x + 3} {y + 11} h6 l7 -6 v20 l-7 -6 h-6 z"/>'
+                    f'<path d="M{x + 20} {y + 11} a5 5 0 0 1 0 8 M{x + 23} {y + 7} a10 10 0 0 1 0 16"/></g>')
+        if kind == "chat":
+            return (f'<g fill="none" stroke="{c}" stroke-width="2" stroke-linejoin="round"><path d="M{x + 3} {y + 5} h24 v16 h-14 l-6 5 v-5 h-4 z"/>'
+                    f'<path d="M{x + 8} {y + 11} h14 M{x + 8} {y + 16} h9"/></g>')
+        if kind == "timer":
+            return (f'<g fill="none" stroke="{c}" stroke-width="2" stroke-linecap="round"><circle cx="{x + 15}" cy="{y + 17}" r="11"/>'
+                    f'<path d="M{x + 15} {y + 17} v-6 M{x + 12} {y + 3} h6 M{x + 15} {y + 3} v3"/></g>')
+        if kind == "tool":
+            return (f'<g fill="none" stroke="{c}" stroke-width="2" stroke-linejoin="round" stroke-linecap="round">'
+                    f'<path d="M{x + 20} {y + 4} a6 6 0 0 0 -6 8 l-10 10 a2.8 2.8 0 0 0 4 4 l10 -10 a6 6 0 0 0 8 -6 l-4 4 -3 -1 -1 -3 z"/></g>')
+        if kind == "queue":
+            return (f'<g fill="none" stroke="{c}" stroke-width="2"><rect x="{x + 2}" y="{y + 9}" width="7" height="12" rx="1.5"/>'
+                    f'<rect x="{x + 11.5}" y="{y + 9}" width="7" height="12" rx="1.5"/><rect x="{x + 21}" y="{y + 9}" width="7" height="12" rx="1.5"/></g>')
+        if kind == "wave":
+            return (f'<g fill="none" stroke="{c}" stroke-width="2.2" stroke-linecap="round">'
+                    f'<path d="M{x + 4} {y + 12} v6 M{x + 9.5} {y + 7} v16 M{x + 15} {y + 3} v24 M{x + 20.5} {y + 8} v14 M{x + 26} {y + 12} v6"/></g>')
+        if kind == "browser":
+            return (f'<g fill="none" stroke="{c}" stroke-width="2"><rect x="{x + 2}" y="{y + 4}" width="26" height="22" rx="3"/>'
+                    f'<path d="M{x + 2} {y + 10} h26"/><circle cx="{x + 6}" cy="{y + 7}" r=".6" fill="{c}"/></g>')
+        if kind == "phone":
+            return (f'<g fill="none" stroke="{c}" stroke-width="2"><rect x="{x + 8}" y="{y + 2}" width="14" height="26" rx="3"/>'
+                    f'<path d="M{x + 13} {y + 24} h4"/></g>')
+        if kind == "server":
+            return (f'<g fill="none" stroke="{c}" stroke-width="2"><rect x="{x + 3}" y="{y + 4}" width="24" height="9" rx="2"/>'
+                    f'<rect x="{x + 3}" y="{y + 17}" width="24" height="9" rx="2"/><path d="M{x + 7} {y + 8.5} h3 M{x + 7} {y + 21.5} h3"/></g>')
+        if kind == "shield":
+            return (f'<g fill="none" stroke="{c}" stroke-width="2" stroke-linejoin="round"><path d="M{x + 15} {y + 3} l11 4 v8 c0 7 -5 11 -11 13 c-6 -2 -11 -6 -11 -13 v-8 z"/></g>')
+        if kind == "stop":
+            return (f'<g fill="none" stroke="{RED}" stroke-width="2.2"><circle cx="{x + 15}" cy="{y + 15}" r="12"/>'
+                    f'<rect x="{x + 10}" y="{y + 10}" width="10" height="10" rx="1.5" fill="{RED}" stroke="none"/></g>')
         raise ValueError(kind)
 
     def badge(self, x: float, y: float, n: int | str, color: str = BLUE) -> None:

@@ -74,6 +74,10 @@
       <section id="step-1">
         <h1 class="page-h1">Step 1 · Your first voice agent</h1>
         <p class="goal"><strong>Goal:</strong> talk to a three-line agent and interrupt it.</p>
+        <figure class="arch" id="fig-step-1">
+          <div class="arch-frame"><a href="/workshops/voice-cooking-assistant/diagrams/step-1.svg" title="Open full size"><img src="/workshops/voice-cooking-assistant/diagrams/step-1.svg" alt="Step 1: you talk to the sous_chef agent in adk web in Cloud Shell; it holds one live session with gemini-3.8-live. Below, a timeline shows the agent stopping when you cut in." width="1240" height="500" loading="lazy"></a></div>
+          <figcaption>The agent runs in Cloud Shell; the model answers with audio. When you cut in, it stops mid-sentence.</figcaption>
+        </figure>
         <div class="code" data-lang="bash"><pre>./lab/step.sh 1</pre></div>
         <span class="src"><a href="https://github.com/omarcevi/voice-cooking-assistant/blob/main/lab/steps/step1.py">lab/steps/step1.py</a></span>
         <div class="code vsc" data-lang="python"><div class="vsc-bar"><span class="vsc-tab"><span class="vsc-icon" aria-hidden="true"></span>step1.py<span class="vsc-dir">lab/steps/</span></span></div><pre><span class="gutter" aria-hidden="true">1

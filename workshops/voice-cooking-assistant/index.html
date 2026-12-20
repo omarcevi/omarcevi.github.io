@@ -72,7 +72,7 @@
 
     <main>
       <header class="hero" id="overview">
-        <p class="kicker"><span class="ts-chips" aria-hidden="true"><i></i><i></i></span>Virtual DevFest Türkiye 2026 · Workshop guide · about 10 minutes to read</p>
+        <p class="kicker"><span class="ts-chips" aria-hidden="true"><i></i><i></i></span>Virtual DevFest Türkiye 2026 · Workshop guide · about 12 minutes to read</p>
         <h1>Build a Voice Cooking Assistant with ADK</h1>
         <p class="part-of">The written version of the 60-minute hands-on workshop by <em>Omar Elcircevi</em></p>
         <p class="tagline">Build a cooking assistant you talk to while you cook, with the Gemini Live API and the Agent Development Kit (ADK): it can be interrupted, sees photos and a live camera, and runs on Cloud Run.</p>
@@ -86,6 +86,10 @@
 
       <div class="intro">
         <p>In this workshop we build <strong>Sous Chef</strong>, a cooking assistant you talk to while you cook. You say what's in your kitchen, it suggests a recipe, walks you through it one step at a time and sets timers. When you interrupt it, it stops at once. Send it a photo or turn on the live camera and it sees what's on your counter.</p>
+        <figure class="arch" id="fig-architecture">
+          <div class="arch-frame"><a href="/workshops/voice-cooking-assistant/diagrams/architecture.svg" title="Open full size"><img src="/workshops/voice-cooking-assistant/diagrams/architecture.svg" alt="Architecture: the browser streams audio and images over one WebSocket to the server; upstream() puts them on a LiveRequestQueue, runner.run_live() holds one live session with gemini-3.8-live, and downstream() sends audio and JSON events back." width="1280" height="600" loading="lazy"></a></div>
+          <figcaption>What you'll have by the end: one WebSocket from the browser, one live session to the model.</figcaption>
+        </figure>
         <p>What we use:</p>
         <ul class="plain"><li><strong>Agent Development Kit (ADK) 2.17.1</strong>: the Python library that runs the agent, its tools and the live session.</li><li><strong>Gemini Live API</strong> with the <code>gemini-3.8-live</code> model: it takes audio in and answers with audio.</li><li><strong>Agent Platform (Vertex AI)</strong> in <code>us-central1</code>: no API key, your own Google Cloud project.</li><li><strong>Cloud Shell</strong> and <strong>Cloud Run</strong>: a terminal with nothing to install, and serverless hosting.</li></ul>
         <p>What you need:</p>

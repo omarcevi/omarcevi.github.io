@@ -74,6 +74,10 @@
       <section id="step-3">
         <h1 class="page-h1">Step 3 · Tools</h1>
         <p class="goal"><strong>Goal:</strong> the assistant finds recipes, reads them out, sets timers and converts amounts, and doesn't go silent while it looks things up.</p>
+        <figure class="arch" id="fig-step-3">
+          <div class="arch-frame"><a href="/workshops/voice-cooking-assistant/diagrams/step-3.svg" title="Open full size"><img src="/workshops/voice-cooking-assistant/diagrams/step-3.svg" alt="Step 3: a timeline in four lanes, You, Agent, Tools and Browser. The agent asks about allergies, says &#x27;Bakıyorum&#x27; while find_recipe runs NON_BLOCKING, reads the names, calls get_recipe, then set_timer, and the browser counts down." width="1380" height="450" loading="lazy"></a></div>
+          <figcaption>One conversation, lane by lane. The agent keeps talking while find_recipe runs.</figcaption>
+        </figure>
         <div class="code" data-lang="bash"><pre>./lab/step.sh 3</pre></div>
         <p>Tools are plain Python functions. ADK builds the description the model reads from the function's name, parameter types and docstring.</p>
         <span class="src"><a href="https://github.com/omarcevi/voice-cooking-assistant/blob/main/sous_chef/tools.py">sous_chef/tools.py</a></span>

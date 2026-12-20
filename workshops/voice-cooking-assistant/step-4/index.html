@@ -74,6 +74,10 @@
       <section id="step-4">
         <h1 class="page-h1">Step 4 · Photos and live camera</h1>
         <p class="goal"><strong>Goal:</strong> the assistant sees your counter.</p>
+        <figure class="arch" id="fig-step-4">
+          <div class="arch-frame"><a href="/workshops/voice-cooking-assistant/diagrams/step-4.svg" title="Open full size"><img src="/workshops/voice-cooking-assistant/diagrams/step-4.svg" alt="Step 4: a photo or camera frame is resized in the browser, checked by the server (JPEG, under 2 MB) and sent with send_realtime into the live session." width="1240" height="460" loading="lazy"></a></div>
+          <figcaption>Photos and camera frames take the same path into the live session as audio.</figcaption>
+        </figure>
         <p><code>adk web</code> can't send a photo from a file during a live session, so this step uses our own page.</p>
         <div class="code" data-lang="bash"><pre>./lab/step.sh 4
 uv run uvicorn server.main:app --port 8080</pre></div>
