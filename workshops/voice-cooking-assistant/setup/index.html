@@ -73,11 +73,8 @@
     <main>
       <section id="setup">
         <h1 class="page-h1">Setup</h1>
-        <p class="goal"><strong>Goal:</strong> pick your project in Cloud Shell, get the code, and see ✅ on every line of <code>./lab/setup.sh</code>. <strong>Please finish before 11:15.</strong> From 11:05 to 11:15 the host helps with credits.</p>
-        <h3>1. Credits</h3>
-        <p>Get the event credits here: <strong>⚠️ CREDIT LINK GOES HERE (added on the day) ⚠️</strong></p>
-        <p>Then create a new project and link the credits to it. Note its Project ID.</p>
-        <h3>2. Cloud Shell</h3>
+        <p class="goal"><strong>Goal:</strong> pick your project in Cloud Shell, get the code, and see ✅ on every line of <code>./lab/setup.sh</code>.</p>
+        <h3>Cloud Shell</h3>
         <p>Open <a href="https://shell.cloud.google.com">shell.cloud.google.com</a> in Chrome. If you haven't used it for a while it can take 1–2 minutes to start ("unarchive your disk"). Then:</p>
         <div class="code" data-lang="bash"><pre>gcloud config set project PROJECT_ID
 git clone https://github.com/omarcevi/voice-cooking-assistant
@@ -95,7 +92,7 @@ cd voice-cooking-assistant
 ✅ gemini-3.8-live answers in us-central1</code></pre></div>
         <p>What the script does: checks the project and billing, turns on only the four APIs it needs, installs <code>uv</code> if it's missing, installs the packages at the versions in <code>uv.lock</code>, writes <code>.env</code> and <code>lab/env.yaml</code> (git ignores both), lets the account Cloud Run runs as call the model, and sends the model one short test request. It's safe to run again.</p>
         <h3>If this fails</h3>
-        <ul class="plain"><li><strong>❌ Billing is not on:</strong> the credits aren't linked to this project. Open the link in the output.</li><li><strong>❌ gemini-3.8-live did not answer:</strong> the location must be <code>us-central1</code>. Check with <code>cat .env</code>. More on the <a href="https://github.com/omarcevi/voice-cooking-assistant/blob/main/../troubleshooting/">Troubleshooting</a> page.</li></ul>
+        <ul class="plain"><li><strong>❌ Billing is not on:</strong> no billing account is linked to this project. Open the link in the output.</li><li><strong>❌ gemini-3.8-live did not answer:</strong> the location must be <code>us-central1</code>. Check with <code>cat .env</code>. More on the <a href="https://github.com/omarcevi/voice-cooking-assistant/blob/main/../troubleshooting/">Troubleshooting</a> page.</li></ul>
       </section>
 
       <nav class="pager" aria-label="Previous and next page"><a class="prev" href="/workshops/voice-cooking-assistant/">← Overview</a><a class="next" href="/workshops/voice-cooking-assistant/step-1/">1 · First agent →</a></nav>
