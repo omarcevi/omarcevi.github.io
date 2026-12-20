@@ -10,15 +10,15 @@
     t.remove(); return ok;
   };
   const copy = (btn, text) => {
-    const done = () => { btn.textContent = 'kopyalandı'; btn.classList.add('ok');
-      setTimeout(() => { btn.textContent = 'kopyala'; btn.classList.remove('ok'); }, 1400); };
+    const done = () => { btn.textContent = 'copied'; btn.classList.add('ok');
+      setTimeout(() => { btn.textContent = 'copy'; btn.classList.remove('ok'); }, 1400); };
     if (navigator.clipboard && window.isSecureContext) navigator.clipboard.writeText(text).then(done, () => { if (fallbackCopy(text)) done(); });
     else if (fallbackCopy(text)) done();
   };
   document.querySelectorAll('.code').forEach(block => {
     const pre = block.querySelector('pre');
-    const b = document.createElement('button'); b.className = 'copy'; b.type = 'button'; b.textContent = 'kopyala';
-    b.setAttribute('aria-label', 'Kodu kopyala');
+    const b = document.createElement('button'); b.className = 'copy'; b.type = 'button'; b.textContent = 'copy';
+    b.setAttribute('aria-label', 'Copy code');
     b.addEventListener('click', () => {
       const clone = pre.cloneNode(true);
       clone.querySelectorAll('.c, .gutter').forEach(c => c.remove());   // shell comments and line numbers stay out

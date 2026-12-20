@@ -1,16 +1,16 @@
 <!doctype html>
-<html lang="tr">
+<html lang="en">
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Temizlik · Sesli Mutfak Asistanı · Omar Elcircevi</title>
-  <meta name="description" content="./lab/cleanup.sh ile ücret çıkaracak hiçbir şey bırakma.">
+  <title>Clean-up · Voice Cooking Assistant · Omar Elcircevi</title>
+  <meta name="description" content="Leave nothing that costs money, with ./lab/cleanup.sh.">
   <link rel="canonical" href="https://omarcevi.dev/workshops/voice-cooking-assistant/cleanup/">
   <link rel="icon" href="/favicon.svg" type="image/svg+xml">
   <link rel="apple-touch-icon" href="/apple-touch-icon.png">
   <meta property="og:type" content="article">
-  <meta property="og:title" content="Temizlik · Sesli Mutfak Asistanı">
-  <meta property="og:description" content="./lab/cleanup.sh ile ücret çıkaracak hiçbir şey bırakma.">
+  <meta property="og:title" content="Clean-up · Voice Cooking Assistant">
+  <meta property="og:description" content="Leave nothing that costs money, with ./lab/cleanup.sh.">
   <meta property="og:url" content="https://omarcevi.dev/workshops/voice-cooking-assistant/cleanup/">
   <meta property="og:image" content="https://omarcevi.dev/og-image.png">
   <meta name="theme-color" content="#f7f7f5" media="(prefers-color-scheme: light)">
@@ -36,11 +36,11 @@
 <body>
 <div class="page">
   <div class="topbar">
-    <span class="crumbs"><a href="/">omarcevi.dev</a><span class="ws"> / <a href="/#talks">workshops</a></span> / <a class="here" href="/workshops/voice-cooking-assistant/">voice-cooking-assistant</a><span class="cur"> / <span class="here">Temizlik</span></span></span>
-    <nav aria-label="Rehber bölümleri">
-      <a href="/workshops/voice-cooking-assistant/">Genel bakış</a>
-      <a href="/workshops/voice-cooking-assistant/step-1/">Adımlar</a>
-      <a href="/workshops/voice-cooking-assistant/troubleshooting/">Sorun giderme</a>
+    <span class="crumbs"><a href="/">omarcevi.dev</a><span class="ws"> / <a href="/#talks">workshops</a></span> / <a class="here" href="/workshops/voice-cooking-assistant/">voice-cooking-assistant</a><span class="cur"> / <span class="here">Clean-up</span></span></span>
+    <nav aria-label="Guide sections">
+      <a href="/workshops/voice-cooking-assistant/">Overview</a>
+      <a href="/workshops/voice-cooking-assistant/step-1/">Steps</a>
+      <a href="/workshops/voice-cooking-assistant/troubleshooting/">Troubleshooting</a>
       <a href="https://github.com/omarcevi/voice-cooking-assistant">GitHub</a>
     </nav>
     <button class="theme-toggle" id="theme-toggle" type="button" aria-label="Toggle dark theme">
@@ -50,40 +50,40 @@
   </div>
 
   <div class="layout">
-    <aside class="toc" aria-label="Rehber sayfaları">
-      <p class="label">Rehber</p>
+    <aside class="toc" aria-label="Guide pages">
+      <p class="label">Guide</p>
       <ol>
-        <li><a href="/workshops/voice-cooking-assistant/"><span class="n">Genel bakış</span></a></li>
-        <li class="group">Başlamadan önce</li>
-        <li><a href="/workshops/voice-cooking-assistant/setup/"><span class="n">Kurulum</span><span class="t">1 dk</span></a></li>
-        <li class="group">Adımlar</li>
-        <li><a href="/workshops/voice-cooking-assistant/step-1/"><span class="n">1 · İlk sesli ajan</span><span class="t">1 dk</span></a></li>
-        <li><a href="/workshops/voice-cooking-assistant/step-2/"><span class="n">2 · Ses seçimi</span><span class="t">1 dk</span></a></li>
-        <li><a href="/workshops/voice-cooking-assistant/step-3/"><span class="n">3 · Araçlar</span><span class="t">1 dk</span></a></li>
-        <li><a href="/workshops/voice-cooking-assistant/step-4/"><span class="n">4 · Fotoğraf ve kamera</span><span class="t">1 dk</span></a></li>
-        <li><a href="/workshops/voice-cooking-assistant/step-5/"><span class="n">5 · Sunucu ve Cloud Run</span><span class="t">1 dk</span></a></li>
-        <li class="group">Adımlardan sonra</li>
-        <li><a href="/workshops/voice-cooking-assistant/production/"><span class="n">Üretime geçerken</span><span class="t">1 dk</span></a></li>
-        <li><a class="here" aria-current="page" href="/workshops/voice-cooking-assistant/cleanup/"><span class="n">Temizlik</span><span class="t">1 dk</span></a></li>
-        <li><a href="/workshops/voice-cooking-assistant/troubleshooting/"><span class="n">Sorun giderme</span><span class="t">1 dk</span></a></li>
-        <li><a href="/workshops/voice-cooking-assistant/links/"><span class="n">Kaynaklar</span><span class="t">1 dk</span></a></li>
+        <li><a href="/workshops/voice-cooking-assistant/"><span class="n">Overview</span></a></li>
+        <li class="group">Before you start</li>
+        <li><a href="/workshops/voice-cooking-assistant/setup/"><span class="n">Setup</span><span class="t">1 min</span></a></li>
+        <li class="group">Steps</li>
+        <li><a href="/workshops/voice-cooking-assistant/step-1/"><span class="n">1 · First voice agent</span><span class="t">1 min</span></a></li>
+        <li><a href="/workshops/voice-cooking-assistant/step-2/"><span class="n">2 · Pick a voice</span><span class="t">1 min</span></a></li>
+        <li><a href="/workshops/voice-cooking-assistant/step-3/"><span class="n">3 · Tools</span><span class="t">2 min</span></a></li>
+        <li><a href="/workshops/voice-cooking-assistant/step-4/"><span class="n">4 · Photos and camera</span><span class="t">1 min</span></a></li>
+        <li><a href="/workshops/voice-cooking-assistant/step-5/"><span class="n">5 · Server and Cloud Run</span><span class="t">1 min</span></a></li>
+        <li class="group">After the steps</li>
+        <li><a href="/workshops/voice-cooking-assistant/production/"><span class="n">Production notes</span><span class="t">1 min</span></a></li>
+        <li><a class="here" aria-current="page" href="/workshops/voice-cooking-assistant/cleanup/"><span class="n">Clean-up</span><span class="t">1 min</span></a></li>
+        <li><a href="/workshops/voice-cooking-assistant/troubleshooting/"><span class="n">Troubleshooting</span><span class="t">1 min</span></a></li>
+        <li><a href="/workshops/voice-cooking-assistant/links/"><span class="n">Links</span><span class="t">1 min</span></a></li>
       </ol>
     </aside>
 
     <main>
       <section id="cleanup">
-        <h1 class="page-h1">Temizlik</h1>
-        <p class="goal"><strong>Hedef:</strong> ücret çıkaracak hiçbir şey bırakma.</p>
+        <h1 class="page-h1">Clean-up</h1>
+        <p class="goal"><strong>Goal:</strong> leave nothing that costs money.</p>
         <div class="code" data-lang="bash"><pre>./lab/cleanup.sh</pre></div>
-        <p>Cloud Run servisini, derlenen imajları ve kaynak kod paketlerini siliyor. Projede başka Cloud Run servisleri varsa ortak depoya ve bucket'a dokunmuyor, yalnızca <code>sous-chef</code>'e ait olanları siliyor.</p>
-        <p>Proje yalnızca bu atölye içinse tamamen silebilirsin:</p>
-        <div class="code" data-lang="bash"><pre>gcloud projects delete PROJE_ID</pre></div>
+        <p>It deletes the Cloud Run service, the built images and the uploaded sources. If the project has other Cloud Run services, it leaves the shared image repository and bucket alone and deletes only what belongs to <code>sous-chef</code>.</p>
+        <p>If the project was only for this workshop, you can delete it entirely:</p>
+        <div class="code" data-lang="bash"><pre>gcloud projects delete PROJECT_ID</pre></div>
       </section>
 
-      <nav class="pager" aria-label="Önceki ve sonraki sayfa"><a class="prev" href="/workshops/voice-cooking-assistant/production/">← Üretime geçerken</a><a class="next" href="/workshops/voice-cooking-assistant/troubleshooting/">Sorun giderme →</a></nav>
+      <nav class="pager" aria-label="Previous and next page"><a class="prev" href="/workshops/voice-cooking-assistant/production/">← Production notes</a><a class="next" href="/workshops/voice-cooking-assistant/troubleshooting/">Troubleshooting →</a></nav>
       <footer>
-        <p><a href="/">omarcevi.dev</a> · <a href="https://github.com/omarcevi/voice-cooking-assistant">kaynak kod</a></p>
-        <p>Virtual DevFest Türkiye · 20 Aralık 2026</p>
+        <p><a href="/">omarcevi.dev</a> · <a href="https://github.com/omarcevi/voice-cooking-assistant">source</a></p>
+        <p>Virtual DevFest Türkiye · 20 December 2026</p>
       </footer>
     </main>
   </div>

@@ -1,16 +1,16 @@
 <!doctype html>
-<html lang="tr">
+<html lang="en">
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Sorun giderme · Sesli Mutfak Asistanı · Omar Elcircevi</title>
-  <meta name="description" content="Mikrofon/kamera izni, yankı, boş Web Preview, 429, model bulunamadı, kopan WebSocket.">
+  <title>Troubleshooting · Voice Cooking Assistant · Omar Elcircevi</title>
+  <meta name="description" content="Mic/camera permission, echo, blank Web Preview, 429, model not found, closed WebSocket.">
   <link rel="canonical" href="https://omarcevi.dev/workshops/voice-cooking-assistant/troubleshooting/">
   <link rel="icon" href="/favicon.svg" type="image/svg+xml">
   <link rel="apple-touch-icon" href="/apple-touch-icon.png">
   <meta property="og:type" content="article">
-  <meta property="og:title" content="Sorun giderme · Sesli Mutfak Asistanı">
-  <meta property="og:description" content="Mikrofon/kamera izni, yankı, boş Web Preview, 429, model bulunamadı, kopan WebSocket.">
+  <meta property="og:title" content="Troubleshooting · Voice Cooking Assistant">
+  <meta property="og:description" content="Mic/camera permission, echo, blank Web Preview, 429, model not found, closed WebSocket.">
   <meta property="og:url" content="https://omarcevi.dev/workshops/voice-cooking-assistant/troubleshooting/">
   <meta property="og:image" content="https://omarcevi.dev/og-image.png">
   <meta name="theme-color" content="#f7f7f5" media="(prefers-color-scheme: light)">
@@ -36,11 +36,11 @@
 <body>
 <div class="page">
   <div class="topbar">
-    <span class="crumbs"><a href="/">omarcevi.dev</a><span class="ws"> / <a href="/#talks">workshops</a></span> / <a class="here" href="/workshops/voice-cooking-assistant/">voice-cooking-assistant</a><span class="cur"> / <span class="here">Sorun giderme</span></span></span>
-    <nav aria-label="Rehber bölümleri">
-      <a href="/workshops/voice-cooking-assistant/">Genel bakış</a>
-      <a href="/workshops/voice-cooking-assistant/step-1/">Adımlar</a>
-      <a href="/workshops/voice-cooking-assistant/troubleshooting/">Sorun giderme</a>
+    <span class="crumbs"><a href="/">omarcevi.dev</a><span class="ws"> / <a href="/#talks">workshops</a></span> / <a class="here" href="/workshops/voice-cooking-assistant/">voice-cooking-assistant</a><span class="cur"> / <span class="here">Troubleshooting</span></span></span>
+    <nav aria-label="Guide sections">
+      <a href="/workshops/voice-cooking-assistant/">Overview</a>
+      <a href="/workshops/voice-cooking-assistant/step-1/">Steps</a>
+      <a href="/workshops/voice-cooking-assistant/troubleshooting/">Troubleshooting</a>
       <a href="https://github.com/omarcevi/voice-cooking-assistant">GitHub</a>
     </nav>
     <button class="theme-toggle" id="theme-toggle" type="button" aria-label="Toggle dark theme">
@@ -50,44 +50,44 @@
   </div>
 
   <div class="layout">
-    <aside class="toc" aria-label="Rehber sayfaları">
-      <p class="label">Rehber</p>
+    <aside class="toc" aria-label="Guide pages">
+      <p class="label">Guide</p>
       <ol>
-        <li><a href="/workshops/voice-cooking-assistant/"><span class="n">Genel bakış</span></a></li>
-        <li class="group">Başlamadan önce</li>
-        <li><a href="/workshops/voice-cooking-assistant/setup/"><span class="n">Kurulum</span><span class="t">1 dk</span></a></li>
-        <li class="group">Adımlar</li>
-        <li><a href="/workshops/voice-cooking-assistant/step-1/"><span class="n">1 · İlk sesli ajan</span><span class="t">1 dk</span></a></li>
-        <li><a href="/workshops/voice-cooking-assistant/step-2/"><span class="n">2 · Ses seçimi</span><span class="t">1 dk</span></a></li>
-        <li><a href="/workshops/voice-cooking-assistant/step-3/"><span class="n">3 · Araçlar</span><span class="t">1 dk</span></a></li>
-        <li><a href="/workshops/voice-cooking-assistant/step-4/"><span class="n">4 · Fotoğraf ve kamera</span><span class="t">1 dk</span></a></li>
-        <li><a href="/workshops/voice-cooking-assistant/step-5/"><span class="n">5 · Sunucu ve Cloud Run</span><span class="t">1 dk</span></a></li>
-        <li class="group">Adımlardan sonra</li>
-        <li><a href="/workshops/voice-cooking-assistant/production/"><span class="n">Üretime geçerken</span><span class="t">1 dk</span></a></li>
-        <li><a href="/workshops/voice-cooking-assistant/cleanup/"><span class="n">Temizlik</span><span class="t">1 dk</span></a></li>
-        <li><a class="here" aria-current="page" href="/workshops/voice-cooking-assistant/troubleshooting/"><span class="n">Sorun giderme</span><span class="t">1 dk</span></a></li>
-        <li><a href="/workshops/voice-cooking-assistant/links/"><span class="n">Kaynaklar</span><span class="t">1 dk</span></a></li>
+        <li><a href="/workshops/voice-cooking-assistant/"><span class="n">Overview</span></a></li>
+        <li class="group">Before you start</li>
+        <li><a href="/workshops/voice-cooking-assistant/setup/"><span class="n">Setup</span><span class="t">1 min</span></a></li>
+        <li class="group">Steps</li>
+        <li><a href="/workshops/voice-cooking-assistant/step-1/"><span class="n">1 · First voice agent</span><span class="t">1 min</span></a></li>
+        <li><a href="/workshops/voice-cooking-assistant/step-2/"><span class="n">2 · Pick a voice</span><span class="t">1 min</span></a></li>
+        <li><a href="/workshops/voice-cooking-assistant/step-3/"><span class="n">3 · Tools</span><span class="t">2 min</span></a></li>
+        <li><a href="/workshops/voice-cooking-assistant/step-4/"><span class="n">4 · Photos and camera</span><span class="t">1 min</span></a></li>
+        <li><a href="/workshops/voice-cooking-assistant/step-5/"><span class="n">5 · Server and Cloud Run</span><span class="t">1 min</span></a></li>
+        <li class="group">After the steps</li>
+        <li><a href="/workshops/voice-cooking-assistant/production/"><span class="n">Production notes</span><span class="t">1 min</span></a></li>
+        <li><a href="/workshops/voice-cooking-assistant/cleanup/"><span class="n">Clean-up</span><span class="t">1 min</span></a></li>
+        <li><a class="here" aria-current="page" href="/workshops/voice-cooking-assistant/troubleshooting/"><span class="n">Troubleshooting</span><span class="t">1 min</span></a></li>
+        <li><a href="/workshops/voice-cooking-assistant/links/"><span class="n">Links</span><span class="t">1 min</span></a></li>
       </ol>
     </aside>
 
     <main>
       <section id="troubleshooting">
-        <h1 class="page-h1">Sorun giderme</h1>
-        <p><strong>Mikrofon ya da kamera izni yok.</strong> Adres çubuğunun solundaki kilit (ya da ayar) simgesi → Mikrofon/Kamera → İzin ver, sonra sayfayı yenile. macOS'ta ayrıca: Sistem Ayarları → Gizlilik ve Güvenlik → Mikrofon/Kamera → Chrome açık olmalı.</p>
-        <p><strong>Asistan kendini duyuyor, kendi sözünü kesiyor.</strong> Kulaklık tak. Sayfa yankı engellemeyi açıyor ama hoparlör ile mikrofon yakınsa yetmiyor.</p>
-        <p><strong>Web Preview boş ya da "couldn't connect".</strong> Sunucu çalışıyor mu (<code>Uvicorn running</code> satırı)? Port 8080 mi? Web Preview menüsünde <strong>Change port</strong> ile 8080'i seç.</p>
-        <p><strong><code>gemini-3.8-live is not supported in the generateContent API</code>.</strong> <code>adk web</code>'de mesaj yazdın. Telefon simgesine basıp konuş.</p>
-        <p><strong>429 / RESOURCE_EXHAUSTED.</strong> Kota doldu. Bir dakika bekle, açık oturumları kapat (sekmeleri kapat). Yeni projede <code>gemini-3.8-live</code> için <code>us-central1</code>'de aynı anda 1000 oturum kotası var; 429 genelde kısa süreli.</p>
-        <p><strong>404 / model not found.</strong> <code>.env</code> içinde <code>GOOGLE_CLOUD_LOCATION=us-central1</code> ve <code>LIVE_MODEL=gemini-3.8-live</code> olmalı. <code>global</code> olmaz. Düzeltmek için <code>./lab/setup.sh</code>'yi tekrar çalıştır.</p>
-        <p><strong><code>PERMISSION_DENIED</code> (deploy).</strong> İzin yayılıyor; 2 dakika bekle ve tekrar dene. Sürerse <code>./lab/setup.sh</code>'yi tekrar çalıştır.</p>
-        <p><strong>WebSocket kapandı / "Bağlantı kapandı".</strong> Sekme arka plana geçince ya da ağ değişince olur. Düğmeye tekrar bas. Oturum 15 dakikada kendiliğinden kapanır. Sunucu günlüğünde <code>rejected origin</code> görürsen sayfayı sunucunun kendi adresinden açtığından emin ol.</p>
-        <p><strong>Geride kaldım.</strong> <code>./lab/step.sh N</code> o adımın kodunu yükler. <code>.env</code> yoksa önce kurulumu çalıştırır.</p>
+        <h1 class="page-h1">Troubleshooting</h1>
+        <p><strong>No mic or camera permission.</strong> Click the lock (or settings) icon left of the address bar → Microphone/Camera → Allow, then reload. On macOS also check System Settings → Privacy &amp; Security → Microphone/Camera → Chrome is on.</p>
+        <p><strong>The agent hears itself and interrupts itself.</strong> Put on headphones. The page turns on echo cancellation, but that isn't enough when the speaker and mic are close.</p>
+        <p><strong>Web Preview is blank or "couldn't connect".</strong> Is the server running (a <code>Uvicorn running</code> line)? Is it on port 8080? In the Web Preview menu use <strong>Change port</strong> and pick 8080.</p>
+        <p><strong><code>gemini-3.8-live is not supported in the generateContent API</code>.</strong> You typed a message in <code>adk web</code>. Click the phone icon and talk.</p>
+        <p><strong>429 / RESOURCE_EXHAUSTED.</strong> Quota hit. Wait a minute and close open sessions (close tabs). A new project has a quota of 1000 sessions at once for <code>gemini-3.8-live</code> in <code>us-central1</code>, so a 429 is usually brief.</p>
+        <p><strong>404 / model not found.</strong> <code>.env</code> must have <code>GOOGLE_CLOUD_LOCATION=us-central1</code> and <code>LIVE_MODEL=gemini-3.8-live</code>. <code>global</code> doesn't work. Run <code>./lab/setup.sh</code> again to fix it.</p>
+        <p><strong><code>PERMISSION_DENIED</code> (deploy).</strong> The permission is still spreading; wait 2 minutes and try again. If it persists, run <code>./lab/setup.sh</code> again.</p>
+        <p><strong>WebSocket closed / "Bağlantı kapandı" (connection closed).</strong> Happens when the tab goes to the background or the network changes. Tap the button again. A session also ends by itself after 15 minutes. If the server log shows <code>rejected origin</code>, make sure you opened the page from the server's own address.</p>
+        <p><strong>I fell behind.</strong> <code>./lab/step.sh N</code> loads that step's code. If there's no <code>.env</code>, it runs setup first.</p>
       </section>
 
-      <nav class="pager" aria-label="Önceki ve sonraki sayfa"><a class="prev" href="/workshops/voice-cooking-assistant/cleanup/">← Temizlik</a><a class="next" href="/workshops/voice-cooking-assistant/links/">Kaynaklar →</a></nav>
+      <nav class="pager" aria-label="Previous and next page"><a class="prev" href="/workshops/voice-cooking-assistant/cleanup/">← Clean-up</a><a class="next" href="/workshops/voice-cooking-assistant/links/">Links →</a></nav>
       <footer>
-        <p><a href="/">omarcevi.dev</a> · <a href="https://github.com/omarcevi/voice-cooking-assistant">kaynak kod</a></p>
-        <p>Virtual DevFest Türkiye · 20 Aralık 2026</p>
+        <p><a href="/">omarcevi.dev</a> · <a href="https://github.com/omarcevi/voice-cooking-assistant">source</a></p>
+        <p>Virtual DevFest Türkiye · 20 December 2026</p>
       </footer>
     </main>
   </div>

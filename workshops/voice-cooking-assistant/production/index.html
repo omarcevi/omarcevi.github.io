@@ -1,16 +1,16 @@
 <!doctype html>
-<html lang="tr">
+<html lang="en">
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Üretime geçerken · Sesli Mutfak Asistanı · Omar Elcircevi</title>
-  <meta name="description" content="Süre sınırları, gecikme, maliyet, koruyucu kurallar ve değerlendirme.">
+  <title>Production notes · Voice Cooking Assistant · Omar Elcircevi</title>
+  <meta name="description" content="Session limits, latency, cost, guardrails and evaluation.">
   <link rel="canonical" href="https://omarcevi.dev/workshops/voice-cooking-assistant/production/">
   <link rel="icon" href="/favicon.svg" type="image/svg+xml">
   <link rel="apple-touch-icon" href="/apple-touch-icon.png">
   <meta property="og:type" content="article">
-  <meta property="og:title" content="Üretime geçerken · Sesli Mutfak Asistanı">
-  <meta property="og:description" content="Süre sınırları, gecikme, maliyet, koruyucu kurallar ve değerlendirme.">
+  <meta property="og:title" content="Production notes · Voice Cooking Assistant">
+  <meta property="og:description" content="Session limits, latency, cost, guardrails and evaluation.">
   <meta property="og:url" content="https://omarcevi.dev/workshops/voice-cooking-assistant/production/">
   <meta property="og:image" content="https://omarcevi.dev/og-image.png">
   <meta name="theme-color" content="#f7f7f5" media="(prefers-color-scheme: light)">
@@ -36,11 +36,11 @@
 <body>
 <div class="page">
   <div class="topbar">
-    <span class="crumbs"><a href="/">omarcevi.dev</a><span class="ws"> / <a href="/#talks">workshops</a></span> / <a class="here" href="/workshops/voice-cooking-assistant/">voice-cooking-assistant</a><span class="cur"> / <span class="here">Üretime geçerken</span></span></span>
-    <nav aria-label="Rehber bölümleri">
-      <a href="/workshops/voice-cooking-assistant/">Genel bakış</a>
-      <a href="/workshops/voice-cooking-assistant/step-1/">Adımlar</a>
-      <a href="/workshops/voice-cooking-assistant/troubleshooting/">Sorun giderme</a>
+    <span class="crumbs"><a href="/">omarcevi.dev</a><span class="ws"> / <a href="/#talks">workshops</a></span> / <a class="here" href="/workshops/voice-cooking-assistant/">voice-cooking-assistant</a><span class="cur"> / <span class="here">Production notes</span></span></span>
+    <nav aria-label="Guide sections">
+      <a href="/workshops/voice-cooking-assistant/">Overview</a>
+      <a href="/workshops/voice-cooking-assistant/step-1/">Steps</a>
+      <a href="/workshops/voice-cooking-assistant/troubleshooting/">Troubleshooting</a>
       <a href="https://github.com/omarcevi/voice-cooking-assistant">GitHub</a>
     </nav>
     <button class="theme-toggle" id="theme-toggle" type="button" aria-label="Toggle dark theme">
@@ -50,44 +50,44 @@
   </div>
 
   <div class="layout">
-    <aside class="toc" aria-label="Rehber sayfaları">
-      <p class="label">Rehber</p>
+    <aside class="toc" aria-label="Guide pages">
+      <p class="label">Guide</p>
       <ol>
-        <li><a href="/workshops/voice-cooking-assistant/"><span class="n">Genel bakış</span></a></li>
-        <li class="group">Başlamadan önce</li>
-        <li><a href="/workshops/voice-cooking-assistant/setup/"><span class="n">Kurulum</span><span class="t">1 dk</span></a></li>
-        <li class="group">Adımlar</li>
-        <li><a href="/workshops/voice-cooking-assistant/step-1/"><span class="n">1 · İlk sesli ajan</span><span class="t">1 dk</span></a></li>
-        <li><a href="/workshops/voice-cooking-assistant/step-2/"><span class="n">2 · Ses seçimi</span><span class="t">1 dk</span></a></li>
-        <li><a href="/workshops/voice-cooking-assistant/step-3/"><span class="n">3 · Araçlar</span><span class="t">1 dk</span></a></li>
-        <li><a href="/workshops/voice-cooking-assistant/step-4/"><span class="n">4 · Fotoğraf ve kamera</span><span class="t">1 dk</span></a></li>
-        <li><a href="/workshops/voice-cooking-assistant/step-5/"><span class="n">5 · Sunucu ve Cloud Run</span><span class="t">1 dk</span></a></li>
-        <li class="group">Adımlardan sonra</li>
-        <li><a class="here" aria-current="page" href="/workshops/voice-cooking-assistant/production/"><span class="n">Üretime geçerken</span><span class="t">1 dk</span></a></li>
-        <li><a href="/workshops/voice-cooking-assistant/cleanup/"><span class="n">Temizlik</span><span class="t">1 dk</span></a></li>
-        <li><a href="/workshops/voice-cooking-assistant/troubleshooting/"><span class="n">Sorun giderme</span><span class="t">1 dk</span></a></li>
-        <li><a href="/workshops/voice-cooking-assistant/links/"><span class="n">Kaynaklar</span><span class="t">1 dk</span></a></li>
+        <li><a href="/workshops/voice-cooking-assistant/"><span class="n">Overview</span></a></li>
+        <li class="group">Before you start</li>
+        <li><a href="/workshops/voice-cooking-assistant/setup/"><span class="n">Setup</span><span class="t">1 min</span></a></li>
+        <li class="group">Steps</li>
+        <li><a href="/workshops/voice-cooking-assistant/step-1/"><span class="n">1 · First voice agent</span><span class="t">1 min</span></a></li>
+        <li><a href="/workshops/voice-cooking-assistant/step-2/"><span class="n">2 · Pick a voice</span><span class="t">1 min</span></a></li>
+        <li><a href="/workshops/voice-cooking-assistant/step-3/"><span class="n">3 · Tools</span><span class="t">2 min</span></a></li>
+        <li><a href="/workshops/voice-cooking-assistant/step-4/"><span class="n">4 · Photos and camera</span><span class="t">1 min</span></a></li>
+        <li><a href="/workshops/voice-cooking-assistant/step-5/"><span class="n">5 · Server and Cloud Run</span><span class="t">1 min</span></a></li>
+        <li class="group">After the steps</li>
+        <li><a class="here" aria-current="page" href="/workshops/voice-cooking-assistant/production/"><span class="n">Production notes</span><span class="t">1 min</span></a></li>
+        <li><a href="/workshops/voice-cooking-assistant/cleanup/"><span class="n">Clean-up</span><span class="t">1 min</span></a></li>
+        <li><a href="/workshops/voice-cooking-assistant/troubleshooting/"><span class="n">Troubleshooting</span><span class="t">1 min</span></a></li>
+        <li><a href="/workshops/voice-cooking-assistant/links/"><span class="n">Links</span><span class="t">1 min</span></a></li>
       </ol>
     </aside>
 
     <main>
       <section id="production">
-        <h1 class="page-h1">Üretime geçerken</h1>
-        <p>Atölyedeki sürüm bir başlangıç. Gerçek kullanıcıya açmadan önce:</p>
-        <p><strong>Sınırlar (Live API, belgelere göre):</strong></p>
-        <div class="table-wrap"><table><thead><tr><th>Sınır</th><th>Değer</th><th>Ne yaptık</th></tr></thead><tbody><tr><td>Yalnız ses oturumu</td><td>15 dakika</td><td>Sunucu oturumu 15 dakikada kapatıyor (<code>MAX_SESSION_SECONDS</code>).</td></tr><tr><td>Ses + görüntü oturumu</td><td>2 dakika</td><td>Bağlam penceresi sıkıştırma açık.</td></tr><tr><td>Tek bağlantı</td><td>yaklaşık 10 dakika</td><td>Oturum devamı (session resumption) açık; ADK yeniden bağlanıyor.</td></tr><tr><td>Cloud Run isteği</td><td>en fazla 60 dakika</td><td><code>--timeout 3600</code>.</td></tr></tbody></table></div>
-        <p><strong>Gecikme:</strong> ilk cevap yaklaşık 2–4 saniye, sonrakiler 1 saniyenin altında başlıyor. Bölgeyi kullanıcılarına yakın seç; canlı modeller <code>global</code> konumunda sunulmuyor.</p>
-        <p><strong>Maliyet:</strong> ses ve görüntü dakikayla değil token ile ücretlenir; kamera her saniye bir kare gönderir. Oturum süresini sınırla, <code>--max-instances</code> koy, bir <strong>bütçe uyarısı</strong> kur.</p>
-        <p><strong>Güvenlik ve sınırlar:</strong> sunucu yalnızca kendi sayfasından gelen bağlantıları kabul ediyor ve aynı anda en fazla 5 oturum açıyor (<code>MAX_SESSIONS</code>). Herkese açık bir demo için IP başına sınır ve günlük üst sınır da ekle. Fotoğraf tipini ve boyutunu sunucuda kontrol et.</p>
-        <p><strong>Koruyucu kurallar:</strong> alerji gibi güvenlik konularında talimata güvenme, aracın döndürdüğü veriyle de sınırla (bizim <code>get_recipe</code> alerjenleri ve "etiketi kontrol et" notunu döndürüyor).</p>
-        <p><strong>Değerlendirme:</strong> sesli ajanı da test et: kaydedilmiş Türkçe sorularla araç çağrılarını ve cevapları kontrol eden bir değerlendirme seti hazırla (ADK <code>adk eval</code>).</p>
-        <p><strong>Daha ileri:</strong> araç sonuçlarını zengin arayüz olarak göstermek için A2UI'ye bak. ADK geliştirici arayüzü A2UI mesajlarını gösterebiliyor; geri sayan bir zamanlayıcı ise hâlâ tarayıcı kodu gerektiriyor.</p>
+        <h1 class="page-h1">Production notes</h1>
+        <p>What we built is a starting point. Before you open it to real users:</p>
+        <p><strong>Limits (Live API, from the docs):</strong></p>
+        <div class="table-wrap"><table><thead><tr><th>Limit</th><th>Value</th><th>What we did</th></tr></thead><tbody><tr><td>Audio-only session</td><td>15 minutes</td><td>The server ends a session at 15 minutes (<code>MAX_SESSION_SECONDS</code>).</td></tr><tr><td>Audio plus video session</td><td>2 minutes</td><td>Context window compression is on.</td></tr><tr><td>One connection</td><td>about 10 minutes</td><td>Session resumption is on; ADK reconnects.</td></tr><tr><td>Cloud Run request</td><td>up to 60 minutes</td><td><code>--timeout 3600</code>.</td></tr></tbody></table></div>
+        <p><strong>Latency:</strong> the first answer starts after about 2–4 seconds, later ones in under a second. Pick a region close to your users; live models aren't served at the <code>global</code> location.</p>
+        <p><strong>Cost:</strong> audio and video are billed by token, not by the minute, and the camera sends a frame every second. Cap session length, set <code>--max-instances</code>, and set up a <strong>budget alert</strong>.</p>
+        <p><strong>Security and limits:</strong> the server only accepts connections from its own page and opens at most 5 sessions at once (<code>MAX_SESSIONS</code>). For a public demo, add a limit per IP and a daily cap. Check photo type and size on the server.</p>
+        <p><strong>Guardrails:</strong> for safety topics such as allergies, don't rely on the instruction alone; limit it with what the tool returns too (our <code>get_recipe</code> returns the allergens and a "check the labels" note).</p>
+        <p><strong>Evaluation:</strong> test the voice agent too. Build an evaluation set of recorded questions that checks the tool calls and answers (<code>adk eval</code> in ADK).</p>
+        <p><strong>Going further:</strong> to show tool results as rich UI, look at A2UI. The ADK dev UI can render A2UI messages; a countdown timer still needs code in the browser.</p>
       </section>
 
-      <nav class="pager" aria-label="Önceki ve sonraki sayfa"><a class="prev" href="/workshops/voice-cooking-assistant/step-5/">← 5 · Sunucu ve Cloud Run</a><a class="next" href="/workshops/voice-cooking-assistant/cleanup/">Temizlik →</a></nav>
+      <nav class="pager" aria-label="Previous and next page"><a class="prev" href="/workshops/voice-cooking-assistant/step-5/">← 5 · Server and Cloud Run</a><a class="next" href="/workshops/voice-cooking-assistant/cleanup/">Clean-up →</a></nav>
       <footer>
-        <p><a href="/">omarcevi.dev</a> · <a href="https://github.com/omarcevi/voice-cooking-assistant">kaynak kod</a></p>
-        <p>Virtual DevFest Türkiye · 20 Aralık 2026</p>
+        <p><a href="/">omarcevi.dev</a> · <a href="https://github.com/omarcevi/voice-cooking-assistant">source</a></p>
+        <p>Virtual DevFest Türkiye · 20 December 2026</p>
       </footer>
     </main>
   </div>

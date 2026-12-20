@@ -1,16 +1,16 @@
 <!doctype html>
-<html lang="tr">
+<html lang="en">
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>ADK ile Sesli Mutfak Asistanı · Omar Elcircevi</title>
-  <meta name="description" content="Gemini Live API ve Agent Development Kit (ADK) ile konuşarak yemek yaptıran, sözü kesilebilen, fotoğraf ve kamera görebilen bir asistan kurup Cloud Run&#x27;a çıkarıyoruz.">
+  <title>Build a Voice Cooking Assistant with ADK · Omar Elcircevi</title>
+  <meta name="description" content="Build a cooking assistant you talk to while you cook, with the Gemini Live API and the Agent Development Kit (ADK): it can be interrupted, sees photos and a live camera, and runs on Cloud Run.">
   <link rel="canonical" href="https://omarcevi.dev/workshops/voice-cooking-assistant/">
   <link rel="icon" href="/favicon.svg" type="image/svg+xml">
   <link rel="apple-touch-icon" href="/apple-touch-icon.png">
   <meta property="og:type" content="article">
-  <meta property="og:title" content="ADK ile Sesli Mutfak Asistanı">
-  <meta property="og:description" content="Gemini Live API ve Agent Development Kit (ADK) ile konuşarak yemek yaptıran, sözü kesilebilen, fotoğraf ve kamera görebilen bir asistan kurup Cloud Run&#x27;a çıkarıyoruz.">
+  <meta property="og:title" content="Build a Voice Cooking Assistant with ADK">
+  <meta property="og:description" content="Build a cooking assistant you talk to while you cook, with the Gemini Live API and the Agent Development Kit (ADK): it can be interrupted, sees photos and a live camera, and runs on Cloud Run.">
   <meta property="og:url" content="https://omarcevi.dev/workshops/voice-cooking-assistant/">
   <meta property="og:image" content="https://omarcevi.dev/og-image.png">
   <meta name="theme-color" content="#f7f7f5" media="(prefers-color-scheme: light)">
@@ -37,10 +37,10 @@
 <div class="page">
   <div class="topbar">
     <span class="crumbs"><a href="/">omarcevi.dev</a><span class="ws"> / <a href="/#talks">workshops</a></span> / <a class="here" href="/workshops/voice-cooking-assistant/">voice-cooking-assistant</a></span>
-    <nav aria-label="Rehber bölümleri">
-      <a href="/workshops/voice-cooking-assistant/">Genel bakış</a>
-      <a href="/workshops/voice-cooking-assistant/step-1/">Adımlar</a>
-      <a href="/workshops/voice-cooking-assistant/troubleshooting/">Sorun giderme</a>
+    <nav aria-label="Guide sections">
+      <a href="/workshops/voice-cooking-assistant/">Overview</a>
+      <a href="/workshops/voice-cooking-assistant/step-1/">Steps</a>
+      <a href="/workshops/voice-cooking-assistant/troubleshooting/">Troubleshooting</a>
       <a href="https://github.com/omarcevi/voice-cooking-assistant">GitHub</a>
     </nav>
     <button class="theme-toggle" id="theme-toggle" type="button" aria-label="Toggle dark theme">
@@ -50,71 +50,71 @@
   </div>
 
   <div class="layout">
-    <aside class="toc" aria-label="Rehber sayfaları">
-      <p class="label">Rehber</p>
+    <aside class="toc" aria-label="Guide pages">
+      <p class="label">Guide</p>
       <ol>
-        <li><a class="here" aria-current="page" href="/workshops/voice-cooking-assistant/"><span class="n">Genel bakış</span></a></li>
-        <li class="group">Başlamadan önce</li>
-        <li><a href="/workshops/voice-cooking-assistant/setup/"><span class="n">Kurulum</span><span class="t">1 dk</span></a></li>
-        <li class="group">Adımlar</li>
-        <li><a href="/workshops/voice-cooking-assistant/step-1/"><span class="n">1 · İlk sesli ajan</span><span class="t">1 dk</span></a></li>
-        <li><a href="/workshops/voice-cooking-assistant/step-2/"><span class="n">2 · Ses seçimi</span><span class="t">1 dk</span></a></li>
-        <li><a href="/workshops/voice-cooking-assistant/step-3/"><span class="n">3 · Araçlar</span><span class="t">1 dk</span></a></li>
-        <li><a href="/workshops/voice-cooking-assistant/step-4/"><span class="n">4 · Fotoğraf ve kamera</span><span class="t">1 dk</span></a></li>
-        <li><a href="/workshops/voice-cooking-assistant/step-5/"><span class="n">5 · Sunucu ve Cloud Run</span><span class="t">1 dk</span></a></li>
-        <li class="group">Adımlardan sonra</li>
-        <li><a href="/workshops/voice-cooking-assistant/production/"><span class="n">Üretime geçerken</span><span class="t">1 dk</span></a></li>
-        <li><a href="/workshops/voice-cooking-assistant/cleanup/"><span class="n">Temizlik</span><span class="t">1 dk</span></a></li>
-        <li><a href="/workshops/voice-cooking-assistant/troubleshooting/"><span class="n">Sorun giderme</span><span class="t">1 dk</span></a></li>
-        <li><a href="/workshops/voice-cooking-assistant/links/"><span class="n">Kaynaklar</span><span class="t">1 dk</span></a></li>
+        <li><a class="here" aria-current="page" href="/workshops/voice-cooking-assistant/"><span class="n">Overview</span></a></li>
+        <li class="group">Before you start</li>
+        <li><a href="/workshops/voice-cooking-assistant/setup/"><span class="n">Setup</span><span class="t">1 min</span></a></li>
+        <li class="group">Steps</li>
+        <li><a href="/workshops/voice-cooking-assistant/step-1/"><span class="n">1 · First voice agent</span><span class="t">1 min</span></a></li>
+        <li><a href="/workshops/voice-cooking-assistant/step-2/"><span class="n">2 · Pick a voice</span><span class="t">1 min</span></a></li>
+        <li><a href="/workshops/voice-cooking-assistant/step-3/"><span class="n">3 · Tools</span><span class="t">2 min</span></a></li>
+        <li><a href="/workshops/voice-cooking-assistant/step-4/"><span class="n">4 · Photos and camera</span><span class="t">1 min</span></a></li>
+        <li><a href="/workshops/voice-cooking-assistant/step-5/"><span class="n">5 · Server and Cloud Run</span><span class="t">1 min</span></a></li>
+        <li class="group">After the steps</li>
+        <li><a href="/workshops/voice-cooking-assistant/production/"><span class="n">Production notes</span><span class="t">1 min</span></a></li>
+        <li><a href="/workshops/voice-cooking-assistant/cleanup/"><span class="n">Clean-up</span><span class="t">1 min</span></a></li>
+        <li><a href="/workshops/voice-cooking-assistant/troubleshooting/"><span class="n">Troubleshooting</span><span class="t">1 min</span></a></li>
+        <li><a href="/workshops/voice-cooking-assistant/links/"><span class="n">Links</span><span class="t">1 min</span></a></li>
       </ol>
     </aside>
 
     <main>
       <header class="hero" id="overview">
-        <p class="kicker"><span class="ts-chips" aria-hidden="true"><i></i><i></i></span>Virtual DevFest Türkiye 2026 · Atölye rehberi · yaklaşık 8 dakikalık okuma</p>
-        <h1>ADK ile Sesli Mutfak Asistanı</h1>
-        <p class="part-of"><em>Omar Elcircevi</em>'nin 60 dakikalık uygulamalı atölyesinin yazılı hâli</p>
-        <p class="tagline">Gemini Live API ve Agent Development Kit (ADK) ile konuşarak yemek yaptıran, sözü kesilebilen, fotoğraf ve kamera görebilen bir asistan kurup Cloud Run&#x27;a çıkarıyoruz.</p>
+        <p class="kicker"><span class="ts-chips" aria-hidden="true"><i></i><i></i></span>Virtual DevFest Türkiye 2026 · Workshop guide · about 10 minutes to read</p>
+        <h1>Build a Voice Cooking Assistant with ADK</h1>
+        <p class="part-of">The written version of the 60-minute hands-on workshop by <em>Omar Elcircevi</em></p>
+        <p class="tagline">Build a cooking assistant you talk to while you cook, with the Gemini Live API and the Agent Development Kit (ADK): it can be interrupted, sees photos and a live camera, and runs on Cloud Run.</p>
         <div class="actions">
-          <a class="btn primary" href="/workshops/voice-cooking-assistant/setup/">Kurulumla başla</a>
-          <a class="btn" href="https://shell.cloud.google.com/?show=terminal">Cloud Shell'i aç</a>
-          <a class="btn" href="https://github.com/omarcevi/voice-cooking-assistant">GitHub'daki kod</a>
-          <a class="btn" href="/demos/voice-cooking-assistant">Canlı demo</a>
+          <a class="btn primary" href="/workshops/voice-cooking-assistant/setup/">Start with the setup</a>
+          <a class="btn" href="https://shell.cloud.google.com/?show=terminal">Open Cloud Shell</a>
+          <a class="btn" href="https://github.com/omarcevi/voice-cooking-assistant">Code on GitHub</a>
+          <a class="btn" href="/demos/voice-cooking-assistant">Live demo</a>
         </div>
       </header>
 
       <div class="intro">
-        <p>Bu atölyede <strong>Sous Chef</strong>'i kuruyoruz: mutfakta konuşarak kullandığın bir yemek asistanı. Elindeki malzemeleri söylüyorsun, tarif öneriyor, adım adım anlatıyor, zamanlayıcı kuruyor. Sözünü kestiğinde hemen susuyor. Fotoğraf ya da canlı kamera görüntüsü gönderirsen tezgâhta ne olduğunu görüyor.</p>
-        <p>Kullandıklarımız:</p>
-        <ul class="plain"><li><strong>Agent Development Kit (ADK) 2.17.1</strong>: ajanı, araçları ve canlı oturumu yöneten Python kütüphanesi.</li><li><strong>Gemini Live API</strong>, <code>gemini-3.8-live</code> modeli: sesi doğrudan alıp sesle cevap veren model.</li><li><strong>Agent Platform (Vertex AI)</strong>, <code>us-central1</code> bölgesi: API anahtarı yok, kendi Google Cloud projen.</li><li><strong>Cloud Shell</strong> ve <strong>Cloud Run</strong>: kurulum gerektirmeyen terminal ve sunucusuz yayın.</li></ul>
-        <p>Ne gerekiyor:</p>
-        <ol class="plain"><li>Chrome tarayıcı ve bir Google hesabı.</li><li>Faturalandırması açık bir Google Cloud projesi. Etkinlik kredisi için aşağıdaki Kurulum sayfasına bak.</li><li><strong>Kulaklık.</strong> Hoparlörden çalarsa asistan kendi sesini duyup kendi sözünü keser.</li></ol>
-        <p>Süre planı (toplam 60 dakika):</p>
-        <div class="table-wrap"><table><thead><tr><th>Bölüm</th><th>Süre</th></tr></thead><tbody><tr><td>Kurulum (11:15'ten önce bitir)</td><td>5 dk</td></tr><tr><td>Adım 1 · İlk sesli ajan</td><td>10 dk</td></tr><tr><td>Adım 2 · Ses seçimi</td><td>5 dk</td></tr><tr><td>Adım 3 · Araçlar</td><td>12 dk</td></tr><tr><td>Adım 4 · Fotoğraf ve canlı kamera</td><td>10 dk</td></tr><tr><td>Adım 5 · Kendi sunucun ve Cloud Run</td><td>13 dk</td></tr><tr><td>Üretime geçerken, temizlik</td><td>5 dk</td></tr></tbody></table></div>
-        <p><strong>Geride kaldıysan:</strong> her adımın kodu tek komutla yüklenir: <code>./lab/step.sh 3</code> gibi. Adım numarasını değiştir, kaldığın yerden devam et.</p>
+        <p>In this workshop we build <strong>Sous Chef</strong>, a cooking assistant you talk to while you cook. You say what's in your kitchen, it suggests a recipe, walks you through it one step at a time and sets timers. When you interrupt it, it stops at once. Send it a photo or turn on the live camera and it sees what's on your counter.</p>
+        <p>What we use:</p>
+        <ul class="plain"><li><strong>Agent Development Kit (ADK) 2.17.1</strong>: the Python library that runs the agent, its tools and the live session.</li><li><strong>Gemini Live API</strong> with the <code>gemini-3.8-live</code> model: it takes audio in and answers with audio.</li><li><strong>Agent Platform (Vertex AI)</strong> in <code>us-central1</code>: no API key, your own Google Cloud project.</li><li><strong>Cloud Shell</strong> and <strong>Cloud Run</strong>: a terminal with nothing to install, and serverless hosting.</li></ul>
+        <p>What you need:</p>
+        <ol class="plain"><li>Chrome and a Google account.</li><li>A Google Cloud project with billing turned on. For event credits, see the Setup page.</li><li><strong>Headphones.</strong> If the agent plays through speakers, it hears itself and interrupts itself.</li></ol>
+        <p>Time plan (60 minutes in total):</p>
+        <div class="table-wrap"><table><thead><tr><th>Part</th><th>Time</th></tr></thead><tbody><tr><td>Setup (finish before 11:15)</td><td>5 min</td></tr><tr><td>Step 1 · Your first voice agent</td><td>10 min</td></tr><tr><td>Step 2 · Pick a voice (optional)</td><td>5 min</td></tr><tr><td>Step 3 · Tools</td><td>12 min</td></tr><tr><td>Step 4 · Photos and live camera</td><td>10 min</td></tr><tr><td>Step 5 · Your own server and Cloud Run</td><td>13 min</td></tr><tr><td>Production notes, clean-up</td><td>5 min</td></tr></tbody></table></div>
+        <p><strong>Fell behind?</strong> Every step's code loads with one command, for example <code>./lab/step.sh 3</code>. Change the number and carry on from there.</p>
       </div>
 
       <section id="pages">
-        <h2>Sayfalar</h2>
+        <h2>The pages</h2>
         <ul class="steps-grid">
-          <li><a href="/workshops/voice-cooking-assistant/setup/"><span class="num">BAŞLANGIÇ · 1 DK</span><b>Kurulum</b><span class="d">Cloud Shell&#x27;de projeni seç, kodu indir ve ./lab/setup.sh ile her şeyi hazırla.</span></a></li>
-          <li><a href="/workshops/voice-cooking-assistant/step-1/"><span class="num">ADIM 1 · 1 DK</span><b>İlk sesli ajan</b><span class="d">Üç satırlık bir ADK ajanı ve gemini-3.8-live ile adk web&#x27;de Türkçe konuş, sözünü kes.</span></a></li>
-          <li><a href="/workshops/voice-cooking-assistant/step-2/"><span class="num">ADIM 2 · 1 DK</span><b>Ses seçimi</b><span class="d">Gemini(speech_config=...) ile asistanın sesini değiştir: Kore, Puck, Charon, Aoede.</span></a></li>
-          <li><a href="/workshops/voice-cooking-assistant/step-3/"><span class="num">ADIM 3 · 1 DK</span><b>Araçlar</b><span class="d">Tarif, zamanlayıcı ve ölçü araçları; NON_BLOCKING ile aramada sessiz kalmama.</span></a></li>
-          <li><a href="/workshops/voice-cooking-assistant/step-4/"><span class="num">ADIM 4 · 1 DK</span><b>Fotoğraf ve canlı kamera</b><span class="d">send_realtime ile fotoğraf ve saniyede bir kamera karesi; asistan tezgâhı görsün.</span></a></li>
-          <li><a href="/workshops/voice-cooking-assistant/step-5/"><span class="num">ADIM 5 · 1 DK</span><b>Kendi sunucun ve Cloud Run</b><span class="d">LiveRequestQueue, upstream/downstream ve run_live; sonra tek komutla Cloud Run.</span></a></li>
-          <li><a href="/workshops/voice-cooking-assistant/production/"><span class="num">SONRA · 1 DK</span><b>Üretime geçerken</b><span class="d">Süre sınırları, gecikme, maliyet, koruyucu kurallar ve değerlendirme.</span></a></li>
-          <li><a href="/workshops/voice-cooking-assistant/cleanup/"><span class="num">SONRA · 1 DK</span><b>Temizlik</b><span class="d">./lab/cleanup.sh ile ücret çıkaracak hiçbir şey bırakma.</span></a></li>
-          <li><a href="/workshops/voice-cooking-assistant/troubleshooting/"><span class="num">YARDIM · 1 DK</span><b>Sorun giderme</b><span class="d">Mikrofon/kamera izni, yankı, boş Web Preview, 429, model bulunamadı, kopan WebSocket.</span></a></li>
-          <li><a href="/workshops/voice-cooking-assistant/links/"><span class="num">YARDIM · 1 DK</span><b>Kaynaklar</b><span class="d">Kod, canlı demo ve resmî belgeler.</span></a></li>
+          <li><a href="/workshops/voice-cooking-assistant/setup/"><span class="num">START · 1 MIN</span><b>Setup</b><span class="d">Pick your project in Cloud Shell, get the code and prepare everything with ./lab/setup.sh.</span></a></li>
+          <li><a href="/workshops/voice-cooking-assistant/step-1/"><span class="num">STEP 1 · 1 MIN</span><b>Your first voice agent</b><span class="d">A three-line ADK agent on gemini-3.8-live: talk to it in adk web and interrupt it.</span></a></li>
+          <li><a href="/workshops/voice-cooking-assistant/step-2/"><span class="num">STEP 2 · 1 MIN</span><b>Pick a voice</b><span class="d">Change the assistant&#x27;s voice with Gemini(speech_config=...): Kore, Puck, Charon, Aoede.</span></a></li>
+          <li><a href="/workshops/voice-cooking-assistant/step-3/"><span class="num">STEP 3 · 2 MIN</span><b>Tools</b><span class="d">Recipe, timer and unit tools, and NON_BLOCKING so the agent doesn&#x27;t go silent while it looks things up.</span></a></li>
+          <li><a href="/workshops/voice-cooking-assistant/step-4/"><span class="num">STEP 4 · 1 MIN</span><b>Photos and live camera</b><span class="d">Photos and one camera frame a second with send_realtime, so the assistant sees your counter.</span></a></li>
+          <li><a href="/workshops/voice-cooking-assistant/step-5/"><span class="num">STEP 5 · 1 MIN</span><b>Your own server and Cloud Run</b><span class="d">LiveRequestQueue, upstream/downstream and run_live, then Cloud Run with one command.</span></a></li>
+          <li><a href="/workshops/voice-cooking-assistant/production/"><span class="num">AFTER · 1 MIN</span><b>Production notes</b><span class="d">Session limits, latency, cost, guardrails and evaluation.</span></a></li>
+          <li><a href="/workshops/voice-cooking-assistant/cleanup/"><span class="num">AFTER · 1 MIN</span><b>Clean-up</b><span class="d">Leave nothing that costs money, with ./lab/cleanup.sh.</span></a></li>
+          <li><a href="/workshops/voice-cooking-assistant/troubleshooting/"><span class="num">HELP · 1 MIN</span><b>Troubleshooting</b><span class="d">Mic/camera permission, echo, blank Web Preview, 429, model not found, closed WebSocket.</span></a></li>
+          <li><a href="/workshops/voice-cooking-assistant/links/"><span class="num">HELP · 1 MIN</span><b>Links</b><span class="d">The code, the live demo and the official docs.</span></a></li>
         </ul>
       </section>
 
-      <nav class="pager" aria-label="Önceki ve sonraki sayfa"><a class="next" href="/workshops/voice-cooking-assistant/setup/">Kurulum →</a></nav>
+      <nav class="pager" aria-label="Previous and next page"><a class="next" href="/workshops/voice-cooking-assistant/setup/">Setup →</a></nav>
       <footer>
-        <p><a href="/">omarcevi.dev</a> · <a href="https://github.com/omarcevi/voice-cooking-assistant">kaynak kod</a></p>
-        <p>Virtual DevFest Türkiye · 20 Aralık 2026</p>
+        <p><a href="/">omarcevi.dev</a> · <a href="https://github.com/omarcevi/voice-cooking-assistant">source</a></p>
+        <p>Virtual DevFest Türkiye · 20 December 2026</p>
       </footer>
     </main>
   </div>

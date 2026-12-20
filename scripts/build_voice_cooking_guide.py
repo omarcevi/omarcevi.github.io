@@ -2,7 +2,7 @@
 
 The guide has one source: guide/voice-cooking-assistant.md in github.com/omarcevi/voice-cooking-assistant.
 This script splits that Markdown into pages, one per part, with the same look and navigation as the other
-workshop guides (adapted from scripts/build_match_day_guide.py). The guide is in Turkish.
+workshop guides (adapted from scripts/build_match_day_guide.py). The guide is in English.
 
     python3 scripts/build_voice_cooking_guide.py                       # repo checked out next to this one
     python3 scripts/build_voice_cooking_guide.py ~/code/voice-cooking-assistant
@@ -27,24 +27,24 @@ OUT = ROOT / "workshops" / SLUG
 REPO = "https://github.com/omarcevi/voice-cooking-assistant"
 CLOUD_SHELL = "https://shell.cloud.google.com/?show=terminal"
 DEMO = "/demos/voice-cooking-assistant"
-GUIDE_SHORT = "Sesli Mutfak Asistanı"
+GUIDE_SHORT = "Voice Cooking Assistant"
 CSS_FROM = ROOT / "workshops" / "cloud-agents-workshop" / "guide.css"   # the multi-page guide styles
 
 # (slug, name in the side index, the guide's ## headings on this page, one-line description)
 PAGES = [
-    ("", "Genel bakış", [], None),
-    ("setup", "Kurulum", ["Kurulum"], "Cloud Shell'de projeni seç, kodu indir ve ./lab/setup.sh ile her şeyi hazırla."),
-    ("step-1", "1 · İlk sesli ajan", ["Adım 1 · İlk sesli ajan"], "Üç satırlık bir ADK ajanı ve gemini-3.8-live ile adk web'de Türkçe konuş, sözünü kes."),
-    ("step-2", "2 · Ses seçimi", ["Adım 2 · Ses seçimi"], "Gemini(speech_config=...) ile asistanın sesini değiştir: Kore, Puck, Charon, Aoede."),
-    ("step-3", "3 · Araçlar", ["Adım 3 · Araçlar"], "Tarif, zamanlayıcı ve ölçü araçları; NON_BLOCKING ile aramada sessiz kalmama."),
-    ("step-4", "4 · Fotoğraf ve kamera", ["Adım 4 · Fotoğraf ve canlı kamera"], "send_realtime ile fotoğraf ve saniyede bir kamera karesi; asistan tezgâhı görsün."),
-    ("step-5", "5 · Sunucu ve Cloud Run", ["Adım 5 · Kendi sunucun ve Cloud Run"], "LiveRequestQueue, upstream/downstream ve run_live; sonra tek komutla Cloud Run."),
-    ("production", "Üretime geçerken", ["Üretime geçerken"], "Süre sınırları, gecikme, maliyet, koruyucu kurallar ve değerlendirme."),
-    ("cleanup", "Temizlik", ["Temizlik"], "./lab/cleanup.sh ile ücret çıkaracak hiçbir şey bırakma."),
-    ("troubleshooting", "Sorun giderme", ["Sorun giderme"], "Mikrofon/kamera izni, yankı, boş Web Preview, 429, model bulunamadı, kopan WebSocket."),
-    ("links", "Kaynaklar", ["Kaynaklar"], "Kod, canlı demo ve resmî belgeler."),
+    ("", "Overview", [], None),
+    ("setup", "Setup", ["Setup"], "Pick your project in Cloud Shell, get the code and prepare everything with ./lab/setup.sh."),
+    ("step-1", "1 · First voice agent", ["Step 1 · Your first voice agent"], "A three-line ADK agent on gemini-3.8-live: talk to it in adk web and interrupt it."),
+    ("step-2", "2 · Pick a voice", ["Step 2 · Pick a voice"], "Change the assistant's voice with Gemini(speech_config=...): Kore, Puck, Charon, Aoede."),
+    ("step-3", "3 · Tools", ["Step 3 · Tools"], "Recipe, timer and unit tools, and NON_BLOCKING so the agent doesn't go silent while it looks things up."),
+    ("step-4", "4 · Photos and camera", ["Step 4 · Photos and live camera"], "Photos and one camera frame a second with send_realtime, so the assistant sees your counter."),
+    ("step-5", "5 · Server and Cloud Run", ["Step 5 · Your own server and Cloud Run"], "LiveRequestQueue, upstream/downstream and run_live, then Cloud Run with one command."),
+    ("production", "Production notes", ["Production notes"], "Session limits, latency, cost, guardrails and evaluation."),
+    ("cleanup", "Clean-up", ["Clean-up"], "Leave nothing that costs money, with ./lab/cleanup.sh."),
+    ("troubleshooting", "Troubleshooting", ["Troubleshooting"], "Mic/camera permission, echo, blank Web Preview, 429, model not found, closed WebSocket."),
+    ("links", "Links", ["Links"], "The code, the live demo and the official docs."),
 ]
-GROUPS = {"setup": "Başlamadan önce", "step-1": "Adımlar", "production": "Adımlardan sonra"}
+GROUPS = {"setup": "Before you start", "step-1": "Steps", "production": "After the steps"}
 
 EXTRA_CSS = """
 /* voice-cooking-assistant: what this guide needs beyond the shared workshop styles */
@@ -90,7 +90,7 @@ EXTRA_CSS = """
     .tk-com { color: #6a9955; } .tk-str .tk-ph, .tk-ph { color: #569cd6; }
     blockquote.sample { background: var(--surface); border: 1px solid var(--border); border-left: 3px solid var(--ts-ink);
                         border-radius: 10px; padding: .85rem 1.1rem; margin: .8rem 0 1.2rem; font-size: .93rem; max-width: 42em; }
-    blockquote.sample::before { content: "örnek"; display: block; font-family: var(--mono); font-size: .68rem;
+    blockquote.sample::before { content: "example"; display: block; font-family: var(--mono); font-size: .68rem;
                                 letter-spacing: .07em; text-transform: uppercase; color: var(--ts-ink); margin-bottom: .35rem; }
     blockquote.sample ul, blockquote.sample ol { padding-left: 1.2rem; margin: .3rem 0; }
     blockquote.sample li + li { margin-top: .25rem; }
@@ -336,7 +336,7 @@ def blocks(md: str, images: Path) -> list[str]:
                 para.append(lines[i].strip())
                 i += 1
             text = " ".join(para)
-            cls = ' class="goal"' if text.startswith("**Hedef:**") else ""
+            cls = ' class="goal"' if text.startswith("**Goal:**") else ""
             out.append(f"<p{cls}>{inline(text)}</p>")
     return out
 
@@ -370,8 +370,8 @@ def frontmatter(md: str) -> tuple[dict, str]:
 
 def grid_label(slug: str) -> str:
     if slug.startswith("step-"):
-        return "ADIM " + slug.removeprefix("step-")
-    return {"setup": "BAŞLANGIÇ", "production": "SONRA", "cleanup": "SONRA", "troubleshooting": "YARDIM", "links": "YARDIM"}[slug]
+        return "STEP " + slug.removeprefix("step-")
+    return {"setup": "START", "production": "AFTER", "cleanup": "AFTER", "troubleshooting": "HELP", "links": "HELP"}[slug]
 
 
 def url(slug: str) -> str:
@@ -384,7 +384,7 @@ def toc(current: str, times: dict[str, int]) -> str:
         if slug in GROUPS:
             lines.append(f'        <li class="group">{GROUPS[slug]}</li>')
         cls = ' class="here" aria-current="page"' if slug == current else ""
-        t = f'<span class="t">{times[slug]} dk</span>' if slug else ""
+        t = f'<span class="t">{times[slug]} min</span>' if slug else ""
         lines.append(f'        <li><a{cls} href="{url(slug)}"><span class="n">{html.escape(short)}</span>{t}</a></li>')
     return "\n".join(lines)
 
@@ -397,7 +397,7 @@ def pager(index: int) -> str:
     if index < len(PAGES) - 1:
         slug, short = PAGES[index + 1][0], PAGES[index + 1][1]
         next_link = f'<a class="next" href="{url(slug)}">{html.escape(short)} →</a>'
-    return f'      <nav class="pager" aria-label="Önceki ve sonraki sayfa">{prev_link}{next_link}</nav>'
+    return f'      <nav class="pager" aria-label="Previous and next page">{prev_link}{next_link}</nav>'
 
 
 def build(source_repo: Path) -> None:
@@ -419,7 +419,7 @@ def build(source_repo: Path) -> None:
     for index, (slug, short, headings, page_desc) in enumerate(PAGES):
         if not slug:
             grid = "\n".join(
-                f'          <li><a href="{url(s)}"><span class="num">{grid_label(s)} · {times[s]} DK</span>'
+                f'          <li><a href="{url(s)}"><span class="num">{grid_label(s)} · {times[s]} MIN</span>'
                 f'<b>{html.escape(h[0].split(" · ", 1)[-1])}</b><span class="d">{html.escape(d)}</span></a></li>'
                 for s, n, h, d in PAGES[1:])
             content = OVERVIEW.format(title=html.escape(title), desc=html.escape(desc), total=total,
@@ -453,7 +453,7 @@ def build(source_repo: Path) -> None:
 
 
 HEAD = """<!doctype html>
-<html lang="tr">
+<html lang="en">
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
@@ -491,10 +491,10 @@ HEAD = """<!doctype html>
 <div class="page">
   <div class="topbar">
     <span class="crumbs"><a href="/">omarcevi.dev</a><span class="ws"> / <a href="/#talks">workshops</a></span> / <a class="here" href="{base}">voice-cooking-assistant</a>{crumb}</span>
-    <nav aria-label="Rehber bölümleri">
-      <a href="{base}">Genel bakış</a>
-      <a href="{base}step-1/">Adımlar</a>
-      <a href="{base}troubleshooting/">Sorun giderme</a>
+    <nav aria-label="Guide sections">
+      <a href="{base}">Overview</a>
+      <a href="{base}step-1/">Steps</a>
+      <a href="{base}troubleshooting/">Troubleshooting</a>
       <a href="{repo}">GitHub</a>
     </nav>
     <button class="theme-toggle" id="theme-toggle" type="button" aria-label="Toggle dark theme">
@@ -504,8 +504,8 @@ HEAD = """<!doctype html>
   </div>
 
   <div class="layout">
-    <aside class="toc" aria-label="Rehber sayfaları">
-      <p class="label">Rehber</p>
+    <aside class="toc" aria-label="Guide pages">
+      <p class="label">Guide</p>
       <ol>
 {toc}
       </ol>
@@ -515,15 +515,15 @@ HEAD = """<!doctype html>
 """
 
 OVERVIEW = """      <header class="hero" id="overview">
-        <p class="kicker"><span class="ts-chips" aria-hidden="true"><i></i><i></i></span>Virtual DevFest Türkiye 2026 · Atölye rehberi · yaklaşık {total} dakikalık okuma</p>
+        <p class="kicker"><span class="ts-chips" aria-hidden="true"><i></i><i></i></span>Virtual DevFest Türkiye 2026 · Workshop guide · about {total} minutes to read</p>
         <h1>{title}</h1>
-        <p class="part-of"><em>Omar Elcircevi</em>'nin 60 dakikalık uygulamalı atölyesinin yazılı hâli</p>
+        <p class="part-of">The written version of the 60-minute hands-on workshop by <em>Omar Elcircevi</em></p>
         <p class="tagline">{desc}</p>
         <div class="actions">
-          <a class="btn primary" href="{first}">Kurulumla başla</a>
-          <a class="btn" href="{cloudshell}">Cloud Shell'i aç</a>
-          <a class="btn" href="{repo}">GitHub'daki kod</a>
-          <a class="btn" href="{demo}">Canlı demo</a>
+          <a class="btn primary" href="{first}">Start with the setup</a>
+          <a class="btn" href="{cloudshell}">Open Cloud Shell</a>
+          <a class="btn" href="{repo}">Code on GitHub</a>
+          <a class="btn" href="{demo}">Live demo</a>
         </div>
       </header>
 
@@ -532,7 +532,7 @@ OVERVIEW = """      <header class="hero" id="overview">
       </div>
 
       <section id="pages">
-        <h2>Sayfalar</h2>
+        <h2>The pages</h2>
         <ul class="steps-grid">
 {grid}
         </ul>
@@ -542,8 +542,8 @@ OVERVIEW = """      <header class="hero" id="overview">
 FOOT = """
 {pager}
       <footer>
-        <p><a href="/">omarcevi.dev</a> · <a href="{repo}">kaynak kod</a></p>
-        <p>Virtual DevFest Türkiye · 20 Aralık 2026</p>
+        <p><a href="/">omarcevi.dev</a> · <a href="{repo}">source</a></p>
+        <p>Virtual DevFest Türkiye · 20 December 2026</p>
       </footer>
     </main>
   </div>
@@ -566,15 +566,15 @@ SCRIPT = """
     t.remove(); return ok;
   };
   const copy = (btn, text) => {
-    const done = () => { btn.textContent = 'kopyalandı'; btn.classList.add('ok');
-      setTimeout(() => { btn.textContent = 'kopyala'; btn.classList.remove('ok'); }, 1400); };
+    const done = () => { btn.textContent = 'copied'; btn.classList.add('ok');
+      setTimeout(() => { btn.textContent = 'copy'; btn.classList.remove('ok'); }, 1400); };
     if (navigator.clipboard && window.isSecureContext) navigator.clipboard.writeText(text).then(done, () => { if (fallbackCopy(text)) done(); });
     else if (fallbackCopy(text)) done();
   };
   document.querySelectorAll('.code').forEach(block => {
     const pre = block.querySelector('pre');
-    const b = document.createElement('button'); b.className = 'copy'; b.type = 'button'; b.textContent = 'kopyala';
-    b.setAttribute('aria-label', 'Kodu kopyala');
+    const b = document.createElement('button'); b.className = 'copy'; b.type = 'button'; b.textContent = 'copy';
+    b.setAttribute('aria-label', 'Copy code');
     b.addEventListener('click', () => {
       const clone = pre.cloneNode(true);
       clone.querySelectorAll('.c, .gutter').forEach(c => c.remove());   // shell comments and line numbers stay out
