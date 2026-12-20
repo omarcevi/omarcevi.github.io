@@ -26,7 +26,6 @@ BASE = f"/workshops/{SLUG}/"
 OUT = ROOT / "workshops" / SLUG
 REPO = "https://github.com/omarcevi/voice-cooking-assistant"
 CLOUD_SHELL = "https://shell.cloud.google.com/?show=terminal"
-DEMO = "/demos/voice-cooking-assistant"
 GUIDE_SHORT = "Voice Cooking Assistant"
 CSS_FROM = ROOT / "workshops" / "cloud-agents-workshop" / "guide.css"   # the multi-page guide styles
 
@@ -42,7 +41,7 @@ PAGES = [
     ("production", "Production notes", ["Production notes"], "Session limits, latency, cost, guardrails and evaluation."),
     ("cleanup", "Clean-up", ["Clean-up"], "Leave nothing that costs money, with ./lab/cleanup.sh."),
     ("troubleshooting", "Troubleshooting", ["Troubleshooting"], "Mic/camera permission, echo, blank Web Preview, 429, model not found, closed WebSocket."),
-    ("links", "Links", ["Links"], "The code, the live demo and the official docs."),
+    ("links", "Links", ["Links"], "The code and the official docs."),
 ]
 GROUPS = {"setup": "Before you start", "step-1": "Steps", "production": "After the steps"}
 
@@ -438,7 +437,7 @@ def build(source_repo: Path) -> None:
                 f'<b>{html.escape(h[0].split(" · ", 1)[-1])}</b><span class="d">{html.escape(d)}</span></a></li>'
                 for s, n, h, d in PAGES[1:])
             content = OVERVIEW.format(title=html.escape(title), desc=html.escape(desc), total=total,
-                                      repo=REPO, demo=DEMO, cloudshell=html.escape(CLOUD_SHELL), first=url("setup"),
+                                      repo=REPO, cloudshell=html.escape(CLOUD_SHELL), first=url("setup"),
                                       intro="\n        ".join(blocks(intro, images)), grid=grid)
         else:
             chunks = []
@@ -532,13 +531,12 @@ HEAD = """<!doctype html>
 OVERVIEW = """      <header class="hero" id="overview">
         <p class="kicker"><span class="ts-chips" aria-hidden="true"><i></i><i></i></span>Virtual DevFest Türkiye 2026 · Workshop guide · about {total} minutes to read</p>
         <h1>{title}</h1>
-        <p class="part-of">The written version of the 60-minute hands-on workshop by <em>Omar Elcircevi</em></p>
+        <p class="part-of">The written version of the 45-minute hands-on workshop by <em>Omar Elcircevi</em></p>
         <p class="tagline">{desc}</p>
         <div class="actions">
           <a class="btn primary" href="{first}">Start with the setup</a>
           <a class="btn" href="{cloudshell}">Open Cloud Shell</a>
           <a class="btn" href="{repo}">Code on GitHub</a>
-          <a class="btn" href="{demo}">Live demo</a>
         </div>
       </header>
 
