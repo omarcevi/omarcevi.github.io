@@ -61,7 +61,7 @@
         <li><a class="here" aria-current="page" href="/workshops/voice-cooking-assistant/step-2/"><span class="n">2 · Pick a voice</span><span class="t">1 min</span></a></li>
         <li><a href="/workshops/voice-cooking-assistant/step-3/"><span class="n">3 · Tools</span><span class="t">2 min</span></a></li>
         <li><a href="/workshops/voice-cooking-assistant/step-4/"><span class="n">4 · Page and camera</span><span class="t">3 min</span></a></li>
-        <li><a href="/workshops/voice-cooking-assistant/step-5/"><span class="n">5 · Cloud Run</span><span class="t">1 min</span></a></li>
+        <li><a href="/workshops/voice-cooking-assistant/step-5/"><span class="n">5 · Cloud Run</span><span class="t">2 min</span></a></li>
         <li class="group">After the steps</li>
         <li><a href="/workshops/voice-cooking-assistant/production/"><span class="n">Production notes</span><span class="t">1 min</span></a></li>
         <li><a href="/workshops/voice-cooking-assistant/cleanup/"><span class="n">Clean-up</span><span class="t">1 min</span></a></li>
@@ -78,9 +78,11 @@
           <div class="arch-frame"><a href="/workshops/voice-cooking-assistant/diagrams/step-2.svg" title="Open full size"><img src="/workshops/voice-cooking-assistant/diagrams/step-2.svg" alt="Step 2: Gemini(model, speech_config) with PrebuiltVoiceConfig picks one of the prebuilt voices Kore, Puck, Charon or Aoede." width="1240" height="340" loading="lazy"></a></div>
           <figcaption>One line picks the voice. The same voice speaks Turkish and English.</figcaption>
         </figure>
-        <div class="code" data-lang="bash"><pre>./lab/step.sh 2</pre></div>
-        <span class="src"><a href="https://github.com/omarcevi/voice-cooking-assistant/blob/main/lab/steps/step2.py">lab/steps/step2.py</a></span>
-        <div class="code vsc" data-lang="python"><div class="vsc-bar"><span class="vsc-tab"><span class="vsc-icon" aria-hidden="true"></span>step2.py<span class="vsc-dir">lab/steps/</span></span></div><pre><span class="gutter" aria-hidden="true">1
+        <div class="code" data-lang="bash"><pre>./lab/step.sh 2
+cloudshell edit sous_chef/agent.py</pre></div>
+        <p>The agent now has a ✏️ line where <code>model=</code> was. <strong>✏️ Type this</strong> in its place (the imports are already there):</p>
+        <span class="src blank" id="blank-2"><b>✏️ TYPE THIS · 2</b> · <a href="https://github.com/omarcevi/voice-cooking-assistant/blob/main/sous_chef/agent.py">sous_chef/agent.py</a></span>
+        <div class="code vsc" data-lang="python"><div class="vsc-bar"><span class="vsc-tab"><span class="vsc-icon" aria-hidden="true"></span>agent.py<span class="vsc-dir">sous_chef/</span></span></div><pre><span class="gutter" aria-hidden="true">1
 2
 3
 4
@@ -88,39 +90,15 @@
 6
 7
 8
-9
-10
-11
-12
-13
-14
-15
-16
-17
-18
-19
-20
-21</span><code><span class="tk-ctl">from</span> <span class="tk-var">google</span>.<span class="tk-var">adk</span>.<span class="tk-var">agents</span> <span class="tk-ctl">import</span> <span class="tk-cls">Agent</span>
-<span class="tk-ctl">from</span> <span class="tk-var">google</span>.<span class="tk-var">adk</span>.<span class="tk-var">models</span> <span class="tk-ctl">import</span> <span class="tk-cls">Gemini</span>
-<span class="tk-ctl">from</span> <span class="tk-var">google</span>.<span class="tk-var">genai</span> <span class="tk-ctl">import</span> <span class="tk-var">types</span>
-
-<span class="tk-var">root_agent</span> = <span class="tk-cls">Agent</span>(
-    <span class="tk-var">name</span>=<span class="tk-str">&quot;sous_chef&quot;</span>,
-    <span class="tk-var">model</span>=<span class="tk-cls">Gemini</span>(
-        <span class="tk-var">model</span>=<span class="tk-str">&quot;gemini-3.8-live&quot;</span>,
-        <span class="tk-var">speech_config</span>=<span class="tk-var">types</span>.<span class="tk-cls">SpeechConfig</span>(
-            <span class="tk-var">voice_config</span>=<span class="tk-var">types</span>.<span class="tk-cls">VoiceConfig</span>(
-                <span class="tk-com"># Try Puck, Charon or Aoede too.</span>
-                <span class="tk-var">prebuilt_voice_config</span>=<span class="tk-var">types</span>.<span class="tk-cls">PrebuiltVoiceConfig</span>(<span class="tk-var">voice_name</span>=<span class="tk-str">&quot;Kore&quot;</span>)
-            )
-        ),
+9</span><code><span class="tk-var">model</span>=<span class="tk-cls">Gemini</span>(
+    <span class="tk-var">model</span>=<span class="tk-str">&quot;gemini-3.8-live&quot;</span>,
+    <span class="tk-var">speech_config</span>=<span class="tk-var">types</span>.<span class="tk-cls">SpeechConfig</span>(
+        <span class="tk-var">voice_config</span>=<span class="tk-var">types</span>.<span class="tk-cls">VoiceConfig</span>(
+            <span class="tk-com"># Try Puck, Charon or Aoede too.</span>
+            <span class="tk-var">prebuilt_voice_config</span>=<span class="tk-var">types</span>.<span class="tk-cls">PrebuiltVoiceConfig</span>(<span class="tk-var">voice_name</span>=<span class="tk-str">&quot;Kore&quot;</span>)
+        )
     ),
-    <span class="tk-var">instruction</span>=(
-        <span class="tk-str">&quot;You are Sous Chef, a friendly cooking assistant. &quot;</span>
-        <span class="tk-str">&quot;Reply in the language the user speaks, in short spoken sentences. &quot;</span>
-        <span class="tk-str">&quot;Give one step at a time.&quot;</span>
-    ),
-)</code></pre></div>
+),</code></pre></div>
         <p>Instead of a plain model name we pass a <code>Gemini(...)</code> object, which gives us the model's settings, here <code>speech_config</code>. Voice names don't depend on the language: the same voice speaks Turkish too.</p>
         <p>Run <code>uv run adk web --port 8080 --allow_origins &quot;*&quot;</code> again and start a new session. Then change <code>&quot;Kore&quot;</code> to <code>&quot;Charon&quot;</code> or <code>&quot;Puck&quot;</code> in <code>sous_chef/agent.py</code>, restart, and listen to the difference.</p>
         <h3>Expected result</h3>

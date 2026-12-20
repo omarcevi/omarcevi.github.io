@@ -224,13 +224,21 @@ def placeholders(escaped: str) -> str:
     return re.sub(r"\{\w+\??\}", lambda m: f'<span class="tk-ph">{m.group()}</span>', escaped)
 
 
+def fill_target(starter: str) -> str:
+    """lab/blanks/step2.py → sous_chef/agent.py: the file a participant has open while typing."""
+    name = Path(starter).name
+    if name.startswith("step"):
+        return "sous_chef/agent.py"
+    return "server/static/app.js" if name.endswith(".js") else "server/main.py"
+
+
 def code_block(lang: str, body: str, source: tuple[str, str | None] | None) -> str:
     label = ""
     if source:
         path, blank = source
         if blank:   # code participants paste over a BLANK on the main branch; the link shows the finished file
-            label = (f'<span class="src blank" id="blank-{html.escape(blank)}"><b>✏️ BLANK {html.escape(blank)}</b> · '
-                     f'<a href="{REPO}/blob/demo/{path}">{html.escape(path)}</a></span>\n        ')
+            label = (f'<span class="src blank" id="blank-{html.escape(blank)}"><b>✏️ TYPE THIS · {html.escape(blank)}</b> · '
+                     f'<a href="{REPO}/blob/main/{path}">{html.escape(path)}</a></span>\n        ')
         else:
             label = f'<span class="src"><a href="{REPO}/blob/main/{path}">{html.escape(path)}</a></span>\n        '
     if lang == "bash":   # shell lines: comments greyed and left out of the copy
@@ -296,8 +304,11 @@ def blocks(md: str, images: Path) -> list[str]:
             i += 1
         elif line.startswith("<!--"):
             m = re.match(r"<!-- source: (\S+)(?: blank: (\w+))? -->", line)
+            f = re.match(r"<!-- fill: (\S+) (\w+) -->", line)
             if m:
                 source = (m.group(1), m.group(2))
+            elif f:   # code participants type over a ✏️ line; label it with the file they edit
+                source = (fill_target(f.group(1)), f.group(2))
             else:
                 out.append(line.strip())
             i += 1

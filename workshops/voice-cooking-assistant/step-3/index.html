@@ -61,7 +61,7 @@
         <li><a href="/workshops/voice-cooking-assistant/step-2/"><span class="n">2 · Pick a voice</span><span class="t">1 min</span></a></li>
         <li><a class="here" aria-current="page" href="/workshops/voice-cooking-assistant/step-3/"><span class="n">3 · Tools</span><span class="t">2 min</span></a></li>
         <li><a href="/workshops/voice-cooking-assistant/step-4/"><span class="n">4 · Page and camera</span><span class="t">3 min</span></a></li>
-        <li><a href="/workshops/voice-cooking-assistant/step-5/"><span class="n">5 · Cloud Run</span><span class="t">1 min</span></a></li>
+        <li><a href="/workshops/voice-cooking-assistant/step-5/"><span class="n">5 · Cloud Run</span><span class="t">2 min</span></a></li>
         <li class="group">After the steps</li>
         <li><a href="/workshops/voice-cooking-assistant/production/"><span class="n">Production notes</span><span class="t">1 min</span></a></li>
         <li><a href="/workshops/voice-cooking-assistant/cleanup/"><span class="n">Clean-up</span><span class="t">1 min</span></a></li>
@@ -78,8 +78,9 @@
           <div class="arch-frame"><a href="/workshops/voice-cooking-assistant/diagrams/step-3.svg" title="Open full size"><img src="/workshops/voice-cooking-assistant/diagrams/step-3.svg" alt="Step 3: a timeline in four lanes, You, Agent, Tools and Browser. The agent asks about allergies, says &#x27;Bakıyorum&#x27; while find_recipe runs NON_BLOCKING, reads the names, calls get_recipe, then set_timer, and the browser counts down." width="1380" height="450" loading="lazy"></a></div>
           <figcaption>One conversation, lane by lane. The agent keeps talking while find_recipe runs.</figcaption>
         </figure>
-        <div class="code" data-lang="bash"><pre>./lab/step.sh 3</pre></div>
-        <p>Tools are plain Python functions. ADK builds the description the model reads from the function's name, parameter types and docstring.</p>
+        <div class="code" data-lang="bash"><pre>./lab/step.sh 3
+cloudshell edit sous_chef/agent.py</pre></div>
+        <p>The file now has a full instruction and two ✏️ lines. First, a look at the tools. Tools are plain Python functions. ADK builds the description the model reads from the function's name, parameter types and docstring.</p>
         <span class="src"><a href="https://github.com/omarcevi/voice-cooking-assistant/blob/main/sous_chef/tools.py">sous_chef/tools.py</a></span>
         <div class="code vsc" data-lang="python"><div class="vsc-bar"><span class="vsc-tab"><span class="vsc-icon" aria-hidden="true"></span>tools.py<span class="vsc-dir">sous_chef/</span></span></div><pre><span class="gutter" aria-hidden="true">1
 2
@@ -108,12 +109,17 @@
         <div class="table-wrap"><table><thead><tr><th>Tool</th><th>What it does</th></tr></thead><tbody><tr><td><code>find_recipe(ingredients)</code></td><td>Recipes you can make with what you have, and what's missing. Names and a one-line summary only.</td></tr><tr><td><code>get_recipe(recipe)</code></td><td>One full recipe: ingredients, steps and allergens.</td></tr><tr><td><code>set_timer(label, minutes)</code></td><td>Returns at once; the browser shows the countdown and rings.</td></tr><tr><td><code>convert_units(amount, from_unit, to_unit)</code></td><td>Turkish glasses and spoons, grams, cups, °C/°F.</td></tr></tbody></table></div>
         <p>In a voice interface <strong>silence feels like a bug.</strong> We do three things about it:</p>
         <ol class="plain"><li>The recipe tools are <strong>NON_BLOCKING</strong>: the model can keep talking while the tool runs.</li><li>The instruction says to say "one moment, I'm looking" before a lookup.</li><li>The recipe book is in memory (<code>recipes.json</code>), and only names come back first; the full recipe comes when the user picks one.</li></ol>
-        <span class="src"><a href="https://github.com/omarcevi/voice-cooking-assistant/blob/main/sous_chef/agent.py">sous_chef/agent.py</a></span>
+        <p><strong>✏️ Type this</strong> in place of the first ✏️ line (3a), under the comment about NON_BLOCKING:</p>
+        <span class="src blank" id="blank-3a"><b>✏️ TYPE THIS · 3a</b> · <a href="https://github.com/omarcevi/voice-cooking-assistant/blob/main/sous_chef/agent.py">sous_chef/agent.py</a></span>
         <div class="code vsc" data-lang="python"><div class="vsc-bar"><span class="vsc-tab"><span class="vsc-icon" aria-hidden="true"></span>agent.py<span class="vsc-dir">sous_chef/</span></span></div><pre><span class="gutter" aria-hidden="true">1
 2
 3</span><code><span class="tk-var">recipe_tools</span> = [<span class="tk-cls">FunctionTool</span>(<span class="tk-var">find_recipe</span>), <span class="tk-cls">FunctionTool</span>(<span class="tk-var">get_recipe</span>)]
 <span class="tk-ctl">for</span> <span class="tk-var">tool</span> <span class="tk-kw">in</span> <span class="tk-var">recipe_tools</span>:
     <span class="tk-var">tool</span>.<span class="tk-var">behavior</span> = <span class="tk-var">types</span>.<span class="tk-cls">Behavior</span>.<span class="tk-const">NON_BLOCKING</span></code></pre></div>
+        <p>Then give the agent its tools. <strong>✏️ Type this</strong> in place of the second ✏️ line (3b), inside <code>Agent(...)</code>:</p>
+        <span class="src blank" id="blank-3b"><b>✏️ TYPE THIS · 3b</b> · <a href="https://github.com/omarcevi/voice-cooking-assistant/blob/main/sous_chef/agent.py">sous_chef/agent.py</a></span>
+        <div class="code vsc" data-lang="python"><div class="vsc-bar"><span class="vsc-tab"><span class="vsc-icon" aria-hidden="true"></span>agent.py<span class="vsc-dir">sous_chef/</span></span></div><pre><span class="gutter" aria-hidden="true">1</span><code><span class="tk-var">tools</span>=[*<span class="tk-var">recipe_tools</span>, <span class="tk-var">set_timer</span>, <span class="tk-var">convert_units</span>],</code></pre></div>
+        <p><code>set_timer</code> and <code>convert_units</code> are plain functions too; ADK wraps them for you. Only the recipe tools need the <code>FunctionTool</code> wrapper, to set the behaviour.</p>
         <p>Spoken ingredients arrive as "domatesler", "yumurtam" or "eggs". <code>find_recipe</code> understands Turkish and English names, plurals and suffixes, and assumes basics such as salt, oil and water.</p>
         <p>The instruction has one more rule: <strong>ask about allergies before suggesting a recipe, and never say a dish is safe for an allergy.</strong></p>
         <p>Run <code>uv run adk web --port 8080 --allow_origins &quot;*&quot;</code>.</p>

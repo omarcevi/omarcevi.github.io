@@ -61,7 +61,7 @@
         <li><a href="/workshops/voice-cooking-assistant/step-2/"><span class="n">2 · Pick a voice</span><span class="t">1 min</span></a></li>
         <li><a href="/workshops/voice-cooking-assistant/step-3/"><span class="n">3 · Tools</span><span class="t">2 min</span></a></li>
         <li><a href="/workshops/voice-cooking-assistant/step-4/"><span class="n">4 · Page and camera</span><span class="t">3 min</span></a></li>
-        <li><a class="here" aria-current="page" href="/workshops/voice-cooking-assistant/step-5/"><span class="n">5 · Cloud Run</span><span class="t">1 min</span></a></li>
+        <li><a class="here" aria-current="page" href="/workshops/voice-cooking-assistant/step-5/"><span class="n">5 · Cloud Run</span><span class="t">2 min</span></a></li>
         <li class="group">After the steps</li>
         <li><a href="/workshops/voice-cooking-assistant/production/"><span class="n">Production notes</span><span class="t">1 min</span></a></li>
         <li><a href="/workshops/voice-cooking-assistant/cleanup/"><span class="n">Clean-up</span><span class="t">1 min</span></a></li>
@@ -74,13 +74,15 @@
       <section id="step-5">
         <h1 class="page-h1">Step 5 · Your own server and Cloud Run</h1>
         <p class="goal"><strong>Goal:</strong> understand the server behind Step 4's page, and put it at an address anyone can open on a phone.</p>
-        <div class="code" data-lang="bash"><pre>./lab/step.sh 5</pre></div>
-        <p>The server runs two tasks at once: browser to model (<strong>upstream</strong>) and model to browser (<strong>downstream</strong>). The queue between them is <code>LiveRequestQueue</code>.</p>
+        <div class="code" data-lang="bash"><pre>./lab/step.sh 5
+cloudshell edit server/main.py</pre></div>
+        <p><code>server/main.py</code> has two ✏️ lines: the heart of the server, and one setting. The server runs two tasks at once: browser to model (<strong>upstream</strong>) and model to browser (<strong>downstream</strong>). The queue between them is <code>LiveRequestQueue</code>.</p>
         <figure class="arch" id="fig-architecture">
           <div class="arch-frame"><a href="/workshops/voice-cooking-assistant/diagrams/architecture.svg" title="Open full size"><img src="/workshops/voice-cooking-assistant/diagrams/architecture.svg" alt="Architecture: the browser streams audio and images over one WebSocket to the server; upstream() puts them on a LiveRequestQueue, runner.run_live() holds one live session with gemini-3.8-live, and downstream() sends audio and JSON events back." width="1280" height="600" loading="lazy"></a></div>
           <figcaption>One WebSocket from the browser, one live session to the model. The numbers follow a single turn.</figcaption>
         </figure>
-        <span class="src"><a href="https://github.com/omarcevi/voice-cooking-assistant/blob/main/server/main.py">server/main.py</a></span>
+        <p>In <code>run_session</code>, <strong>✏️ type this</strong> in place of the ✏️ line (5a):</p>
+        <span class="src blank" id="blank-5a"><b>✏️ TYPE THIS · 5a</b> · <a href="https://github.com/omarcevi/voice-cooking-assistant/blob/main/server/main.py">server/main.py</a></span>
         <div class="code vsc" data-lang="python"><div class="vsc-bar"><span class="vsc-tab"><span class="vsc-icon" aria-hidden="true"></span>main.py<span class="vsc-dir">server/</span></span></div><pre><span class="gutter" aria-hidden="true">1
 2
 3
@@ -91,29 +93,10 @@
 <span class="tk-var">tasks</span> = [<span class="tk-var">asyncio</span>.<span class="tk-fn">create_task</span>(<span class="tk-fn">upstream</span>(<span class="tk-var">ws</span>, <span class="tk-var">queue</span>)),
          <span class="tk-var">asyncio</span>.<span class="tk-fn">create_task</span>(<span class="tk-fn">downstream</span>(<span class="tk-var">ws</span>, <span class="tk-var">live_events</span>))]</code></pre></div>
         <ul class="plain"><li><strong>upstream:</strong> binary WebSocket frames are 16 kHz PCM audio; JSON frames are photos, camera frames, text or an "end" message.</li><li><strong>downstream:</strong> the model's 24 kHz audio as binary frames, everything else as JSON: transcripts, tool results, <code>interrupted</code>.</li><li><strong>When <code>interrupted</code> arrives,</strong> the browser drops the queued audio at once. That's why the assistant goes quiet the moment you speak.</li><li><strong>When the connection drops,</strong> the queue is always closed and the other task cancelled, so no session is left open and billing.</li></ul>
-        <p>The <code>RunConfig</code> settings:</p>
-        <span class="src"><a href="https://github.com/omarcevi/voice-cooking-assistant/blob/main/server/main.py">server/main.py</a></span>
-        <div class="code vsc" data-lang="python"><div class="vsc-bar"><span class="vsc-tab"><span class="vsc-icon" aria-hidden="true"></span>main.py<span class="vsc-dir">server/</span></span></div><pre><span class="gutter" aria-hidden="true">1
-2
-3
-4
-5
-6
-7
-8
-9
-10
-11</span><code><span class="tk-cls">RunConfig</span>(
-    <span class="tk-var">streaming_mode</span>=<span class="tk-cls">StreamingMode</span>.<span class="tk-const">BIDI</span>,
-    <span class="tk-var">response_modalities</span>=[<span class="tk-var">types</span>.<span class="tk-cls">Modality</span>.<span class="tk-const">AUDIO</span>],
-    <span class="tk-var">input_audio_transcription</span>=<span class="tk-var">types</span>.<span class="tk-cls">AudioTranscriptionConfig</span>(),
-    <span class="tk-var">output_audio_transcription</span>=<span class="tk-var">types</span>.<span class="tk-cls">AudioTranscriptionConfig</span>(),
-    <span class="tk-var">session_resumption</span>=<span class="tk-var">types</span>.<span class="tk-cls">SessionResumptionConfig</span>(),
-    <span class="tk-var">context_window_compression</span>=<span class="tk-var">types</span>.<span class="tk-cls">ContextWindowCompressionConfig</span>(
-        <span class="tk-var">trigger_tokens</span>=<span class="tk-num">100_000</span>,
-        <span class="tk-var">sliding_window</span>=<span class="tk-var">types</span>.<span class="tk-cls">SlidingWindow</span>(<span class="tk-var">target_tokens</span>=<span class="tk-num">80_000</span>),
-    ),
-)</code></pre></div>
+        <p>The <code>RunConfig</code> in <code>run_config()</code> turns on audio replies, transcripts for the captions and context window compression (without it, audio-plus-video sessions stop after 2 minutes). One setting is missing: a live connection to the model ends after about 10 minutes. <strong>✏️ Type this</strong> in place of the ✏️ line (5b) so ADK reconnects on its own and the conversation carries on:</p>
+        <span class="src blank" id="blank-5b"><b>✏️ TYPE THIS · 5b</b> · <a href="https://github.com/omarcevi/voice-cooking-assistant/blob/main/server/main.py">server/main.py</a></span>
+        <div class="code vsc" data-lang="python"><div class="vsc-bar"><span class="vsc-tab"><span class="vsc-icon" aria-hidden="true"></span>main.py<span class="vsc-dir">server/</span></span></div><pre><span class="gutter" aria-hidden="true">1</span><code><span class="tk-var">session_resumption</span>=<span class="tk-var">types</span>.<span class="tk-cls">SessionResumptionConfig</span>(),</code></pre></div>
+        <p>Check it locally before you deploy: run <code>uv run uvicorn server.main:app --port 8080</code>, open the Web Preview and say hello. Then press Ctrl+C.</p>
         <h3>Deploy to Cloud Run</h3>
         <div class="code" data-lang="bash"><pre>gcloud run deploy sous-chef --source . --region us-central1 --env-vars-file lab/env.yaml --allow-unauthenticated --timeout 3600 --max-instances 2</pre></div>
         <p>If it asks whether to create an Artifact Registry repository, answer <strong>Y</strong>. <code>--timeout 3600</code> is for long WebSocket connections; <code>--max-instances 2</code> caps the bill. It took about 75 seconds in our test.</p>
