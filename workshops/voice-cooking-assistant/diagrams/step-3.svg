@@ -1,0 +1,69 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1380 450" width="1380" height="450" font-family="'Google Sans','Google Sans Text',Roboto,'Helvetica Neue',Arial,sans-serif" role="img" aria-label="Step 3: tools, and why NON_BLOCKING keeps the agent talking">
+<title>Step 3: tools, and why NON_BLOCKING keeps the agent talking</title><defs><marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 z" fill="#5f6368"/></marker><marker id="arrow-start" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 z" fill="#5f6368"/></marker><marker id="arrow-red" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 z" fill="#d93025"/></marker><marker id="arrow-red-start" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 z" fill="#d93025"/></marker><marker id="arrow-blue" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 z" fill="#1a73e8"/></marker><marker id="arrow-blue-start" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 z" fill="#1a73e8"/></marker></defs>
+<rect width="1380" height="450" fill="#fff"/>
+<rect x="20" y="44" width="1340" height="80" rx="10" fill="#f1f3f4" stroke="#dadce0" stroke-width="1.2"/>
+<text x="34" y="67" font-size="12.5" fill="#5f6368" font-weight="500" letter-spacing=".02em">You</text>
+<rect x="20" y="134" width="1340" height="80" rx="10" fill="#ffffff" stroke="#bdc1c6" stroke-width="1.2"/>
+<text x="34" y="157" font-size="12.5" fill="#5f6368" font-weight="500" letter-spacing=".02em">Agent speaks</text>
+<rect x="20" y="224" width="1340" height="80" rx="10" fill="#ffffff" stroke="#bdc1c6" stroke-width="1.2"/>
+<text x="34" y="247" font-size="12.5" fill="#5f6368" font-weight="500" letter-spacing=".02em">Tools</text>
+<rect x="20" y="314" width="1340" height="80" rx="10" fill="#f1f3f4" stroke="#dadce0" stroke-width="1.2"/>
+<text x="34" y="337" font-size="12.5" fill="#5f6368" font-weight="500" letter-spacing=".02em">Browser</text>
+<path d="M325.0 106.0 L354.0 152.0" fill="none" stroke="#5f6368" stroke-width="1.6" marker-end="url(#arrow)"/>
+<path d="M480.0 174.0 L514.0 106.0" fill="none" stroke="#5f6368" stroke-width="1.6" marker-end="url(#arrow)"/>
+<path d="M580.0 84.0 L685.0 84.0 L685.0 152.0" fill="none" stroke="#5f6368" stroke-width="1.6" marker-end="url(#arrow)"/>
+<path d="M685.0 196.0 L685.0 242.0" fill="none" stroke="#5f6368" stroke-width="1.6" marker-end="url(#arrow)"/>
+<path d="M770.0 264.0 L863.0 196.0" fill="none" stroke="#5f6368" stroke-width="1.6" marker-end="url(#arrow)"/>
+<path d="M1010.0 174.0 L1085.0 174.0 L1085.0 242.0" fill="none" stroke="#5f6368" stroke-width="1.6" marker-end="url(#arrow)"/>
+<path d="M1170.0 264.0 L1190.0 264.0" fill="none" stroke="#5f6368" stroke-width="1.6" marker-end="url(#arrow)"/>
+<path d="M1265.0 286.0 L1265.0 332.0" fill="none" stroke="#5f6368" stroke-width="1.6" marker-end="url(#arrow)"/>
+<rect x="131.5" y="64" width="260" height="44" rx="8" fill="#000" opacity=".06"/>
+<rect x="130" y="62" width="260" height="44" rx="8" fill="#fff" stroke="#dadce0" stroke-width="1"/>
+<g fill="none" stroke="#5f6368" stroke-width="2" stroke-linecap="round"><rect x="152" y="71.0" width="10" height="16" rx="5"/><path d="M147 82.0 a10 10 0 0 0 20 0 M157 92.0 v5 M152 97.0 h10"/></g>
+<text x="182" y="88.0" font-size="13.5" fill="#202124" font-weight="500" text-anchor="start">“Yumurta, domates, biber var.”</text>
+<rect x="301.5" y="154" width="180" height="44" rx="8" fill="#000" opacity=".06"/>
+<rect x="300" y="152" width="180" height="44" rx="8" fill="#fff" stroke="#dadce0" stroke-width="1"/>
+<g fill="none" stroke="#5f6368" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"><path d="M315 170.0 h6 l7 -6 v20 l-7 -6 h-6 z"/><path d="M332 170.0 a5 5 0 0 1 0 8 M335 166.0 a10 10 0 0 1 0 16"/></g>
+<text x="352" y="178.0" font-size="13.5" fill="#202124" font-weight="500" text-anchor="start">“Alerjin var mı?”</text>
+<rect x="471.5" y="64" width="110" height="44" rx="8" fill="#000" opacity=".06"/>
+<rect x="470" y="62" width="110" height="44" rx="8" fill="#fff" stroke="#dadce0" stroke-width="1"/>
+<g fill="none" stroke="#5f6368" stroke-width="2" stroke-linecap="round"><rect x="492" y="71.0" width="10" height="16" rx="5"/><path d="M487 82.0 a10 10 0 0 0 20 0 M497 92.0 v5 M492 97.0 h10"/></g>
+<text x="522" y="88.0" font-size="13.5" fill="#202124" font-weight="500" text-anchor="start">“Yok.”</text>
+<rect x="601.5" y="154" width="170" height="44" rx="8" fill="#000" opacity=".06"/>
+<rect x="600" y="152" width="170" height="44" rx="8" fill="#fff" stroke="#dadce0" stroke-width="1"/>
+<g fill="none" stroke="#5f6368" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"><path d="M615 170.0 h6 l7 -6 v20 l-7 -6 h-6 z"/><path d="M632 170.0 a5 5 0 0 1 0 8 M635 166.0 a10 10 0 0 1 0 16"/></g>
+<text x="652" y="170.5" font-size="13.5" fill="#202124" font-weight="500" text-anchor="start">“Bakıyorum…”</text>
+<text x="652" y="186.5" font-size="11.5" fill="#5f6368" font-weight="400" text-anchor="start">keeps talking</text>
+<rect x="601.5" y="244" width="170" height="44" rx="8" fill="#000" opacity=".06"/>
+<rect x="600" y="242" width="170" height="44" rx="8" fill="#fff" stroke="#1a73e8" stroke-width="2"/>
+<g fill="none" stroke="#5f6368" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"><path d="M632 253.0 a6 6 0 0 0 -6 8 l-10 10 a2.8 2.8 0 0 0 4 4 l10 -10 a6 6 0 0 0 8 -6 l-4 4 -3 -1 -1 -3 z"/></g>
+<text x="652" y="260.5" font-size="13.5" fill="#202124" font-weight="500" text-anchor="start">find_recipe</text>
+<text x="652" y="276.5" font-size="11.5" fill="#5f6368" font-weight="400" text-anchor="start">NON_BLOCKING</text>
+<rect x="801.5" y="154" width="210" height="44" rx="8" fill="#000" opacity=".06"/>
+<rect x="800" y="152" width="210" height="44" rx="8" fill="#fff" stroke="#dadce0" stroke-width="1"/>
+<g fill="none" stroke="#5f6368" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"><path d="M815 170.0 h6 l7 -6 v20 l-7 -6 h-6 z"/><path d="M832 170.0 a5 5 0 0 1 0 8 M835 166.0 a10 10 0 0 1 0 16"/></g>
+<text x="852" y="178.0" font-size="13.5" fill="#202124" font-weight="500" text-anchor="start">“Menemen yapabiliriz.”</text>
+<rect x="1001.5" y="244" width="170" height="44" rx="8" fill="#000" opacity=".06"/>
+<rect x="1000" y="242" width="170" height="44" rx="8" fill="#fff" stroke="#1a73e8" stroke-width="2"/>
+<g fill="none" stroke="#5f6368" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"><path d="M1032 253.0 a6 6 0 0 0 -6 8 l-10 10 a2.8 2.8 0 0 0 4 4 l10 -10 a6 6 0 0 0 8 -6 l-4 4 -3 -1 -1 -3 z"/></g>
+<text x="1052" y="260.5" font-size="13.5" fill="#202124" font-weight="500" text-anchor="start">get_recipe</text>
+<text x="1052" y="276.5" font-size="11.5" fill="#5f6368" font-weight="400" text-anchor="start">steps · allergens</text>
+<rect x="1191.5" y="244" width="150" height="44" rx="8" fill="#000" opacity=".06"/>
+<rect x="1190" y="242" width="150" height="44" rx="8" fill="#fff" stroke="#dadce0" stroke-width="1"/>
+<g fill="none" stroke="#5f6368" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"><path d="M1222 253.0 a6 6 0 0 0 -6 8 l-10 10 a2.8 2.8 0 0 0 4 4 l10 -10 a6 6 0 0 0 8 -6 l-4 4 -3 -1 -1 -3 z"/></g>
+<text x="1242" y="260.5" font-size="13.5" fill="#202124" font-weight="500" text-anchor="start">set_timer</text>
+<text x="1242" y="276.5" font-size="11.5" fill="#5f6368" font-weight="400" text-anchor="start">returns at once</text>
+<rect x="1191.5" y="334" width="150" height="44" rx="8" fill="#000" opacity=".06"/>
+<rect x="1190" y="332" width="150" height="44" rx="8" fill="#fff" stroke="#dadce0" stroke-width="1"/>
+<g fill="none" stroke="#5f6368" stroke-width="2" stroke-linecap="round"><circle cx="1217" cy="356.0" r="11"/><path d="M1217 356.0 v-6 M1214 342.0 h6 M1217 342.0 v3"/></g>
+<text x="1242" y="350.5" font-size="13.5" fill="#202124" font-weight="500" text-anchor="start">04:59</text>
+<text x="1242" y="366.5" font-size="11.5" fill="#5f6368" font-weight="400" text-anchor="start">counts down, rings</text>
+<circle cx="339.5" cy="129.0" r="11" fill="#1a73e8"/><text x="339.5" y="133.3" font-size="12" font-weight="700" fill="#fff" text-anchor="middle">1</text>
+<circle cx="632.5" cy="84.0" r="11" fill="#1a73e8"/><text x="632.5" y="88.3" font-size="12" font-weight="700" fill="#fff" text-anchor="middle">2</text>
+<text x="701.0" y="223.0" font-size="11.5" fill="#5f6368" font-weight="400" text-anchor="start">call</text>
+<circle cx="793.25" cy="247.0" r="11" fill="#1a73e8"/><text x="793.25" y="251.3" font-size="12" font-weight="700" fill="#fff" text-anchor="middle">3</text>
+<text x="793.25" y="265.0" font-size="11.5" fill="#5f6368" font-weight="400" text-anchor="middle">names only</text>
+<circle cx="1265.0" cy="309.0" r="11" fill="#1a73e8"/><text x="1265.0" y="313.3" font-size="12" font-weight="700" fill="#fff" text-anchor="middle">4</text>
+<text x="1281.0" y="313.0" font-size="11.5" fill="#5f6368" font-weight="400" text-anchor="start">tool_result</text>
+<text x="130" y="420" font-size="12" fill="#5f6368" font-weight="400" text-anchor="start" font-style="italic">Allergies come first, and the agent never says a dish is safe for an allergy.</text>
+</svg>

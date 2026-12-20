@@ -17,6 +17,16 @@ Order doesn't matter: the site lists newest first, and the next event with a ful
 date becomes the "next up" card. If an entry has a mistake, the update stops,
 nothing on the site changes, and GitHub emails you the reason.
 
+## Build a Voice Cooking Assistant with ADK
+- type: workshop
+- event: Virtual DevFest Türkiye 2026
+- date: 2026-12-20
+- place: Online (StreamYard / YouTube)
+- guide: /workshops/voice-cooking-assistant/
+- repo: https://github.com/omarcevi/voice-cooking-assistant
+- lang: TR
+- format: online
+
 ## Finansal Verilerle Yapay Zekâyı Buluşturmak
 - type: workshop
 - event: Işık IEEE Computer Society
