@@ -76,6 +76,10 @@
         <p class="goal"><strong>Goal:</strong> understand the server behind Step 4's page, and put it at an address anyone can open on a phone.</p>
         <div class="code" data-lang="bash"><pre>./lab/step.sh 5</pre></div>
         <p>The server runs two tasks at once: browser to model (<strong>upstream</strong>) and model to browser (<strong>downstream</strong>). The queue between them is <code>LiveRequestQueue</code>.</p>
+        <figure class="arch" id="fig-architecture">
+          <div class="arch-frame"><a href="/workshops/voice-cooking-assistant/diagrams/architecture.svg" title="Open full size"><img src="/workshops/voice-cooking-assistant/diagrams/architecture.svg" alt="Architecture: the browser streams audio and images over one WebSocket to the server; upstream() puts them on a LiveRequestQueue, runner.run_live() holds one live session with gemini-3.8-live, and downstream() sends audio and JSON events back." width="1280" height="600" loading="lazy"></a></div>
+          <figcaption>One WebSocket from the browser, one live session to the model. The numbers follow a single turn.</figcaption>
+        </figure>
         <span class="src"><a href="https://github.com/omarcevi/voice-cooking-assistant/blob/main/server/main.py">server/main.py</a></span>
         <div class="code vsc" data-lang="python"><div class="vsc-bar"><span class="vsc-tab"><span class="vsc-icon" aria-hidden="true"></span>main.py<span class="vsc-dir">server/</span></span></div><pre><span class="gutter" aria-hidden="true">1
 2
