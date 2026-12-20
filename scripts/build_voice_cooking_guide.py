@@ -34,11 +34,11 @@ CSS_FROM = ROOT / "workshops" / "cloud-agents-workshop" / "guide.css"   # the mu
 PAGES = [
     ("", "Overview", [], None),
     ("setup", "Setup", ["Setup"], "Pick your project in Cloud Shell, get the code and prepare everything with ./lab/setup.sh."),
-    ("step-1", "1 · First voice agent", ["Step 1 · Your first voice agent"], "A three-line ADK agent on gemini-3.8-live: talk to it in adk web and interrupt it."),
+    ("step-1", "1 · First agent", ["Step 1 · Your first voice agent"], "A three-line ADK agent on gemini-3.8-live: talk to it in adk web and interrupt it."),
     ("step-2", "2 · Pick a voice", ["Step 2 · Pick a voice"], "Change the assistant's voice with Gemini(speech_config=...): Kore, Puck, Charon, Aoede."),
     ("step-3", "3 · Tools", ["Step 3 · Tools"], "Recipe, timer and unit tools, and NON_BLOCKING so the agent doesn't go silent while it looks things up."),
-    ("step-4", "4 · Photos and camera", ["Step 4 · Photos and live camera"], "Photos and one camera frame a second with send_realtime, so the assistant sees your counter."),
-    ("step-5", "5 · Server and Cloud Run", ["Step 5 · Your own server and Cloud Run"], "LiveRequestQueue, upstream/downstream and run_live, then Cloud Run with one command."),
+    ("step-4", "4 · Page and camera", ["Step 4 · Photos and live camera"], "Photos and one camera frame a second with send_realtime, so the assistant sees your counter."),
+    ("step-5", "5 · Cloud Run", ["Step 5 · Your own server and Cloud Run"], "LiveRequestQueue, upstream/downstream and run_live, then Cloud Run with one command."),
     ("production", "Production notes", ["Production notes"], "Session limits, latency, cost, guardrails and evaluation."),
     ("cleanup", "Clean-up", ["Clean-up"], "Leave nothing that costs money, with ./lab/cleanup.sh."),
     ("troubleshooting", "Troubleshooting", ["Troubleshooting"], "Mic/camera permission, echo, blank Web Preview, 429, model not found, closed WebSocket."),
@@ -57,6 +57,10 @@ EXTRA_CSS = """
     .ts-chips { display: inline-flex; gap: .3rem; margin-right: .6rem; vertical-align: -.05em; }
     .ts-chips i { width: .62rem; height: .62rem; border-radius: 3px; background: var(--ts-claret); }
     .ts-chips i + i { background: var(--ts-sky); }
+    /* Sidebar: keep "3 min" on one line and the step name hanging cleanly when it wraps. */
+    .toc li a { align-items: baseline; }
+    .toc .n { min-width: 0; }
+    .toc .t { flex: none; white-space: nowrap; font-variant-numeric: tabular-nums; }
     .intro { padding: 0 0 2rem; }
     .intro p, .intro li { max-width: 37em; }
     .intro ol.plain { margin: .8rem 0; }
