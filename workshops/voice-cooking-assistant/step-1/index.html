@@ -57,7 +57,7 @@
         <li class="group">Before you start</li>
         <li><a href="/workshops/voice-cooking-assistant/setup/"><span class="n">Setup</span><span class="t">1 min</span></a></li>
         <li class="group">Steps</li>
-        <li><a class="here" aria-current="page" href="/workshops/voice-cooking-assistant/step-1/"><span class="n">1 · First agent</span><span class="t">1 min</span></a></li>
+        <li><a class="here" aria-current="page" href="/workshops/voice-cooking-assistant/step-1/"><span class="n">1 · First agent</span><span class="t">2 min</span></a></li>
         <li><a href="/workshops/voice-cooking-assistant/step-2/"><span class="n">2 · Pick a voice</span><span class="t">1 min</span></a></li>
         <li><a href="/workshops/voice-cooking-assistant/step-3/"><span class="n">3 · Tools</span><span class="t">2 min</span></a></li>
         <li><a href="/workshops/voice-cooking-assistant/step-4/"><span class="n">4 · Page and camera</span><span class="t">3 min</span></a></li>
@@ -104,7 +104,7 @@ cloudshell edit sous_chef/agent.py</pre></div>
         <div class="code" data-lang="bash"><pre>uv run adk web --port 8080 --allow_origins &quot;*&quot;</pre></div>
         <ol class="plain"><li>In Cloud Shell, click <strong>Web Preview</strong> (top right) → <strong>Preview on port 8080</strong>.</li><li>Pick <code>sous_chef</code> on the left.</li><li>Click the <strong>phone icon</strong> next to the message box. If Chrome asks for the microphone, click <strong>Allow</strong>.</li><li>Talk.</li></ol>
         <p><strong>Talk, don't type.</strong> <code>gemini-3.8-live</code> only works in a live session. If you type a message and press Enter you get <code>gemini-3.8-live is not supported in the generateContent API</code>.</p>
-        <p><code>--allow_origins &quot;*&quot;</code> is needed: without it, ADK 2.17 rejects requests from the Web Preview address. Only you can reach your Web Preview.</p>
+        <p><code>--allow_origins &quot;*&quot;</code> is needed: without it, ADK 2.17 rejects requests from the Web Preview address. It also turns off ADK's check on which other websites may call the dev server. That's acceptable for a short-lived Cloud Shell preview whose address only you know; stop <code>adk web</code> when you're done, and never use <code>&quot;*&quot;</code> on a server other people can reach.</p>
         <h3>Say to the agent</h3>
         <ul class="plain"><li>"Hi! How do I make menemen?" (or in Turkish: "Merhaba! Menemen nasıl yapılır?")</li><li>Cut in while it answers: "Wait, I don't have peppers."</li></ul>
         <h3>Expected result</h3>
