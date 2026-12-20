@@ -535,7 +535,7 @@ OVERVIEW = """      <header class="hero" id="overview">
         <p class="tagline">{desc}</p>
         <div class="actions">
           <a class="btn primary" href="{first}">Start with the setup</a>
-          <a class="btn" href="{cloudshell}">Open Cloud Shell</a>
+          <a class="btn" href="{cloudshell}" target="_blank" rel="noopener" aria-label="Open Cloud Shell (opens in a new tab)">Open Cloud Shell</a>
           <a class="btn" href="{repo}">Code on GitHub</a>
         </div>
       </header>
